@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adisyon.html - Ravello Cafe Adisyon, Masa & Alo Gelsin POS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#063729',
+            emeraldBrand: '#0a4d3a',
+            emeraldCard: '#0e5e47',
+            creamWarm: '#f5f0e6',
+            creamSoft: '#ebe3d3',
+            goldAccent: '#d4af37',
+            goldLight: '#f3e5ab',
+            goldDark: '#9e7c1c'
+          },
+          fontFamily: {
+            serifLux: ['"Playfair Display"', 'serif'],
+            sansClean: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 5%, rgba(212, 175, 55, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 92% 95%, rgba(212, 175, 55, 0.12) 0%, transparent 38%),
+        linear-gradient(180deg, #063729 0%, #0a4d3a 55%, #04261c 100%);
+      color: #f5f0e6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .gold-border {
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(243, 229, 171, 0.14);
+    }
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #b89124 100%);
+      color: #063729;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-gradient-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .gold-gradient-btn:active {
+      transform: scale(0.98);
+    }
+
+    .occupied-card {
+      border: 2px solid #d4af37;
+      background: linear-gradient(155deg, #0e5e47 0%, #073d2d 100%);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
+    }
+
+    .empty-card {
+      border: 1.5px solid rgba(212, 175, 55, 0.26);
+      background: rgba(6, 55, 41, 0.78);
+    }
+
+    .empty-card:hover {
+      border-color: rgba(212, 175, 55, 0.65);
+      background: rgba(10, 77, 58, 0.92);
+    }
+
+    .selected-ring {
+      outline: 3px solid #f3e5ab;
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(6, 55, 41, 0.45);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.48);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- 1. GÜVENLİK PIN KİLİT EKRANI (1453) -->
+  <div id="pin-lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-emeraldDeep/95 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl bg-creamWarm text-emeraldDeep gold-border p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldBrand gold-border flex items-center justify-center">
+          <span class="font-serifLux text-3xl font-extrabold text-goldAccent">R</span>
+        </div>
+        <h1 class="font-serifLux text-2xl font-extrabold tracking-[0.14em] text-emeraldDeep uppercase">
+          RAVELLO CAFE
+        </h1>
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-goldDark">
+          Masa & Alo Gelsin Adisyon POS
+        </p>
+      </div>
+
+      <div class="space-y-2 text-center">
+        <label for="lock-pin-display" class="block text-xs font-bold text-emeraldBrand/85">
+          Kasa ekranını açmak için 4 haneli vardiya PIN kodunu giriniz
+        </label>
+        <input
+          id="lock-pin-display"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          readonly
+          placeholder="••••"
+          class="w-full text-center tracking-[0.65em] text-2xl font-extrabold rounded-2xl bg-white border-2 border-emeraldBrand/25 py-3 text-emeraldDeep focus:outline-none"
+        />
+        <p id="lock-error-text" class="hidden text-xs font-extrabold text-red-700">
+          Hatalı PIN kodu! Lütfen tekrar deneyiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="appendLockPin('1')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">1</button>
+        <button type="button" onclick="appendLockPin('2')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">2</button>
+        <button type="button" onclick="appendLockPin('3')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">3</button>
+        <button type="button" onclick="appendLockPin('4')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">4</button>
+        <button type="button" onclick="appendLockPin('5')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">5</button>
+        <button type="button" onclick="appendLockPin('6')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">6</button>
+        <button type="button" onclick="appendLockPin('7')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">7</button>
+        <button type="button" onclick="appendLockPin('8')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">8</button>
+        <button type="button" onclick="appendLockPin('9')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">9</button>
+        <button type="button" onclick="clearLockPin()" class="py-3.5 rounded-2xl bg-red-100 hover:bg-red-200 active:scale-95 text-xs font-extrabold text-red-800 uppercase transition cursor-pointer">Temizle</button>
+        <button type="button" onclick="appendLockPin('0')" class="py-3.5 rounded-2xl bg-white hover:bg-emeraldBrand/10 active:scale-95 border border-emeraldBrand/15 text-xl font-extrabold text-emeraldDeep transition cursor-pointer">0</button>
+        <button type="button" onclick="backspaceLockPin()" class="py-3.5 rounded-2xl bg-emeraldBrand/10 hover:bg-emeraldBrand/20 active:scale-95 text-xs font-extrabold text-emeraldDeep uppercase transition cursor-pointer">⌫ Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ANA POS UYGULAMASI -->
+  <div id="pos-app" class="hidden min-h-screen flex flex-col max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-4 gap-3.5">
+
+    <!-- ÜST KONTROL ÇUBUĞU -->
+    <header class="rounded-3xl bg-emeraldDeep/90 gold-border px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-emeraldBrand border border-goldAccent/50 flex items-center justify-center shrink-0">
+          <span class="font-serifLux text-xl font-extrabold text-goldAccent">R</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-serifLux text-lg sm:text-xl font-extrabold tracking-[0.12em] text-goldAccent uppercase">
+              RAVELLO CAFE
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-goldAccent/20 border border-goldAccent/40 text-goldLight text-[10px] font-extrabold uppercase tracking-wider">
+              Gemlik POS & Alo Gelsin
+            </span>
+          </div>
+          <p id="header-live-stats" class="text-xs text-creamWarm/80 mt-0.5">
+            Aktif Masa: 0/12 • Aktif Paket: 0 • Bugün Ciro: 0 ₺
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="createNewPaketOrder()" class="px-3.5 py-2 rounded-2xl gold-gradient-btn text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+          🛵 + Yeni Alo Gelsin / Paket
+        </button>
+        <button type="button" onclick="openZReportModal()" class="px-3.5 py-2 rounded-2xl bg-emeraldCard hover:bg-emeraldBrand border border-goldAccent/45 text-creamWarm text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+          📊 Gün Sonu Z-Raporu
+        </button>
+        <button type="button" onclick="openMenuManagerModal()" class="px-3.5 py-2 rounded-2xl bg-emeraldCard hover:bg-emeraldBrand border border-goldAccent/45 text-goldLight text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+          ⚙️ Menü & Fiyat Düzenle
+        </button>
+        <button type="button" onclick="lockTerminal()" class="px-3 py-2 rounded-2xl bg-creamWarm/10 hover:bg-red-500/25 border border-goldAccent/35 hover:border-red-400/60 text-creamWarm hover:text-red-200 text-xs font-extrabold transition cursor-pointer" title="Ekranı Kilitle">
+          🔒 Kilitle
+        </button>
+      </div>
+    </header>
+
+    <!-- ANA İKİ SÜTUNLU ÇALIŞMA ALANI -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+
+      <!-- SOL PANEL: 12 MASA + ALO GELSİN / PAKET SİPARİŞLERİ -->
+      <aside class="lg:col-span-5 space-y-4">
+
+        <!-- 12 MASA BÖLÜMÜ -->
+        <section class="rounded-3xl bg-emeraldDeep/85 gold-border p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-goldAccent/20 pb-2.5">
+            <h2 class="font-serifLux text-base sm:text-lg font-extrabold text-goldLight">
+              🪑 Salon Masaları (12)
+            </h2>
+            <span id="tables-summary-badge" class="text-[11px] font-bold text-creamWarm/75">
+              0 Dolu • 12 Boş
+            </span>
+          </div>
+          <div id="tables-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5"></div>
+        </section>
+
+        <!-- ALO GELSİN / PAKET SİPARİŞLERİ BÖLÜMÜ -->
+        <section class="rounded-3xl bg-emeraldDeep/85 gold-border p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-goldAccent/20 pb-2.5">
+            <div>
+              <h2 class="font-serifLux text-base sm:text-lg font-extrabold text-goldLight">
+                🛵 Alo Gelsin / Paket Siparişleri
+              </h2>
+              <p class="text-[11px] text-creamWarm/65">Telefonla gelen adresli veya gel-al siparişler</p>
+            </div>
+            <button type="button" onclick="createNewPaketOrder()" class="px-3 py-1.5 rounded-xl gold-gradient-btn text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+              + Yeni Paket
+            </button>
+          </div>
+          <div id="paket-orders-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        </section>
+
+      </aside>
+
+      <!-- SAĞ PANEL: AKTİF ADİSYON, ADRES KARTI, MENÜ & ÖDEME -->
+      <main class="lg:col-span-7 rounded-3xl bg-emeraldDeep/90 gold-border overflow-hidden flex flex-col">
+
+        <!-- SEÇİLİ SİPARİŞ ÜST BAŞLIĞI -->
+        <div class="bg-emeraldBrand px-4 sm:px-5 py-3.5 border-b border-goldAccent/35 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="active-order-badge" class="px-3 py-1 rounded-xl gold-gradient-btn text-xs sm:text-sm font-extrabold">
+              Masa 1
+            </span>
+            <div>
+              <h2 id="active-order-title" class="font-serifLux text-base sm:text-lg font-extrabold text-creamWarm">
+                Masa 1 Adisyonu
+              </h2>
+              <p id="active-order-meta" class="text-[11px] text-goldLight">
+                Durum: Boş Masa
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-transfer-table" type="button" onclick="toggleTransferBar()" class="px-3 py-1.5 rounded-xl bg-emeraldDeep/85 hover:bg-emeraldDeep border border-goldAccent/40 text-goldLight text-xs font-extrabold transition cursor-pointer">
+              ⇄ Masa Taşı
+            </button>
+            <button type="button" onclick="cancelOrClearActiveOrder()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-400/50 text-red-200 text-xs font-extrabold transition cursor-pointer">
+              🗑️ İptal / Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- MASA TAŞIMA SEÇİM ÇUBUĞU -->
+        <div id="transfer-table-bar" class="hidden bg-goldAccent/15 border-b border-goldAccent/35 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-goldLight">Bu adisyonu hangi boş masaya taşımak istiyorsunuz?</span>
+          <div class="flex items-center gap-2">
+            <select id="transfer-target-select" class="rounded-xl bg-emeraldDeep border border-goldAccent/50 text-creamWarm text-xs font-bold px-3 py-1.5 focus:outline-none"></select>
+            <button type="button" onclick="confirmTransferTable()" class="px-3.5 py-1.5 rounded-xl gold-gradient-btn text-xs font-extrabold cursor-pointer">
+              Taşı
+            </button>
+          </div>
+        </div>
+
+        <!-- ALO GELSİN / PAKET MÜŞTERİ & ADRES KARTI -->
+        <div id="paket-customer-card" class="hidden bg-creamSoft text-emeraldDeep border-b-2 border-goldAccent p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emeraldDeep text-goldLight text-[11px] font-extrabold uppercase tracking-wider">
+                🛵 Alo Gelsin Teslimat Bilgileri
+              </span>
+              <span id="saved-customer-badge" class="text-[11px] font-extrabold text-emeraldBrand">Rehber: 0 kayıt</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="copyCourierWhatsAppSlip()" class="px-3 py-1.5 rounded-xl bg-emeraldDeep hover:bg-emeraldBrand text-goldLight text-xs font-extrabold transition cursor-pointer shadow">
+                📲 Kurye / WhatsApp Fişi Kopyala
+              </button>
+              <button type="button" onclick="openWhatsAppDirectShare()" class="px-3 py-1.5 rounded-xl bg-[#1f8b4c] hover:bg-[#19733f] text-white text-xs font-extrabold transition cursor-pointer shadow">
+                WhatsApp'ta Aç ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-6 relative">
+              <label for="pkg-customer-phone" class="block text-[10px] font-extrabold uppercase tracking-wider text-emeraldBrand mb-1">
+                Telefon Numarası (Yazınca Kayıtlı Müşteri Çıkar)
+              </label>
+              <input
+                id="pkg-customer-phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="14"
+                oninput="handlePaketPhoneInput(this)"
+                placeholder="05XX XXX XX XX"
+                class="w-full rounded-xl bg-white border border-emeraldBrand/25 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-extrabold text-emeraldDeep"
+              />
+              <!-- Mobilde tek dokunuşla çalışan canlı müşteri öneri kutusu -->
+              <div id="customer-match-suggestions" class="hidden mt-1.5 space-y-1"></div>
+            </div>
+
+            <div class="sm:col-span-6">
+              <label for="pkg-customer-name" class="block text-[10px] font-extrabold uppercase tracking-wider text-emeraldBrand mb-1">
+                Müşteri Adı Soyadı
+              </label>
+              <input
+                id="pkg-customer-name"
+                type="text"
+                oninput="updatePaketCustomerField('customerName', this.value)"
+                placeholder="Örn: Ahmet Yılmaz"
+                class="w-full rounded-xl bg-white border border-emeraldBrand/25 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-bold text-emeraldDeep"
+              />
+            </div>
+
+            <div class="sm:col-span-12">
+              <label for="pkg-customer-address" class="block text-[10px] font-extrabold uppercase tracking-wider text-emeraldBrand mb-1">
+                Teslimat Adresi (Mahalle, Cadde/Sokak, Bina & Daire No)
+              </label>
+              <textarea
+                id="pkg-customer-address"
+                rows="2"
+                oninput="updatePaketCustomerField('address', this.value)"
+                placeholder="Örn: Cumhuriyet Mah. İstiklal Cad. No: 24 Daire: 5 (Gemlik) — veya Gel-Al"
+                class="w-full rounded-xl bg-white border border-emeraldBrand/25 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-semibold text-emeraldDeep resize-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-12">
+              <label for="pkg-delivery-note" class="block text-[10px] font-extrabold uppercase tracking-wider text-emeraldBrand mb-1">
+                Sipariş / Kurye & Ödeme Notu
+              </label>
+              <input
+                id="pkg-delivery-note"
+                type="text"
+                oninput="updatePaketCustomerField('deliveryNote', this.value)"
+                placeholder="Örn: Kapıda kredi kartı POS cihazı götürülsün, zile basmayın..."
+                class="w-full rounded-xl bg-white border border-emeraldBrand/25 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-semibold text-emeraldDeep"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- İÇ ALAN: HIZLI MENÜ EKLEME + ADİSYON KALEMLERİ VE ÖDEME -->
+        <div class="grid grid-cols-1 md:grid-cols-12 flex-1">
+
+          <!-- HIZLI MENÜ SEÇİMİ -->
+          <div class="md:col-span-6 p-4 border-b md:border-b-0 md:border-r border-goldAccent/20 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-goldLight">Hızlı Ürün Ekle</span>
+              <button type="button" onclick="openMenuManagerModal()" class="text-[11px] font-bold text-goldAccent underline cursor-pointer">
+                Fiyat Düzenle
+              </button>
+            </div>
+            <div id="menu-category-tabs" class="flex flex-wrap gap-1.5"></div>
+            <div id="menu-items-grid" class="grid grid-cols-2 gap-2 max-h-[360px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- AKTİF SEPET, SADAKAT & HESAP KAPATMA -->
+          <div class="md:col-span-6 p-4 bg-creamWarm text-emeraldDeep flex flex-col justify-between gap-3.5">
+
+            <div class="space-y-2.5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between border-b border-emeraldBrand/15 pb-2">
+                <h3 class="font-serifLux text-base font-extrabold text-emeraldDeep">Adisyon Kalemleri</h3>
+                <span id="order-item-count" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emeraldBrand text-goldLight">
+                  0 Ürün
+                </span>
+              </div>
+
+              <div id="order-items-list" class="space-y-2 max-h-[220px] overflow-y-auto pr-1 flex-1">
+                <p class="text-xs text-emeraldBrand/60 italic py-6 text-center">
+                  Sol taraftan ürün dokunarak adisyona ekleyin.
+                </p>
+              </div>
+
+              <input
+                id="kitchen-note-input"
+                type="text"
+                oninput="updateKitchenNote(this.value)"
+                placeholder="Mutfak / Barista Notu (Örn: Bol sütlü çikolata, şekersiz...)"
+                class="w-full rounded-xl bg-white border border-emeraldBrand/20 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-semibold text-emeraldDeep placeholder:text-emeraldDeep/40"
+              />
+            </div>
+
+            <!-- GOOGLE E-TABLOLAR SADAKAT DAMGASI KUTUSU -->
+            <div class="rounded-2xl bg-emeraldDeep text-creamWarm p-3 space-y-2 border border-goldAccent/45">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-goldLight">
+                  🎁 Sadakat Kartı Damgası (Google E-Tablo)
+                </span>
+                <span class="text-[10px] text-creamWarm/65">7'de 1 Hediye</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1.5">
+                <input
+                  id="loyalty-phone-input"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="14"
+                  oninput="formatPhoneInputEl(this)"
+                  placeholder="05XX XXX XX XX"
+                  class="flex-1 rounded-xl bg-emeraldCard border border-goldAccent/40 px-2.5 py-1.5 text-xs font-extrabold text-creamWarm placeholder:text-creamWarm/40 focus:outline-none"
+                />
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="sendLoyaltyStamp('waffle')" class="px-2.5 py-1.5 rounded-xl gold-gradient-btn text-[11px] font-extrabold whitespace-nowrap cursor-pointer">
+                    +1 Waffle
+                  </button>
+                  <button type="button" onclick="sendLoyaltyStamp('kahve')" class="px-2.5 py-1.5 rounded-xl bg-creamWarm text-emeraldDeep hover:bg-goldLight text-[11px] font-extrabold whitespace-nowrap transition cursor-pointer">
+                    +1 Kahve
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOPLAM TUTAR & ÖDEME KAPATMA -->
+            <div class="space-y-2.5 border-t border-emeraldBrand/15 pt-2.5">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand/80">Toplam Tutar</span>
+                <span id="order-grand-total" class="font-serifLux text-3xl font-extrabold text-emeraldDeep">0 ₺</span>
+              </div>
+
+              <div id="split-payment-box" class="hidden rounded-2xl bg-white border border-emeraldBrand/20 p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-emeraldDeep">
+                  <span>Parçalı Ödeme (Nakit + Kart)</span>
+                  <button type="button" onclick="toggleSplitPayment()" class="text-red-700 underline cursor-pointer">Kapat</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-emeraldBrand/75">Nakit (₺)</label>
+                    <input id="split-cash-input" type="number" min="0" oninput="syncSplitCardAmount()" class="w-full rounded-xl border border-emeraldBrand/25 px-2.5 py-1 text-xs font-extrabold text-emeraldDeep" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-emeraldBrand/75">Kredi Kartı (₺)</label>
+                    <input id="split-card-input" type="number" min="0" readonly class="w-full rounded-xl bg-creamSoft border border-emeraldBrand/20 px-2.5 py-1 text-xs font-extrabold text-emeraldDeep" />
+                  </div>
+                </div>
+                <button type="button" onclick="checkoutActiveOrder('split')" class="w-full py-2 rounded-xl gold-gradient-btn text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+                  Parçalı Ödeme İle Kapat
+                </button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="checkoutActiveOrder('cash')" class="py-3 px-2 rounded-2xl bg-emeraldBrand hover:bg-emeraldDeep text-goldLight text-xs font-extrabold uppercase tracking-wide shadow transition cursor-pointer">
+                  💵 Nakit
+                </button>
+                <button type="button" onclick="checkoutActiveOrder('card')" class="py-3 px-2 rounded-2xl gold-gradient-btn text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+                  💳 Kart
+                </button>
+                <button type="button" onclick="toggleSplitPayment()" class="py-3 px-2 rounded-2xl bg-white hover:bg-creamSoft border border-emeraldBrand/25 text-emeraldDeep text-xs font-extrabold uppercase tracking-wide transition cursor-pointer">
+                  ⇄ Parçalı
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 3. MENÜ & FİYAT DÜZENLEME MODALI -->
+  <div id="menu-manager-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="max-w-3xl mx-auto rounded-3xl bg-creamWarm text-emeraldDeep gold-border p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-emeraldBrand/15 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-goldDark">KASA AYARLARI</span>
+          <h2 class="font-serifLux text-xl sm:text-2xl font-extrabold text-emeraldDeep">Menü & Fiyat Düzenle</h2>
+        </div>
+        <button type="button" onclick="closeMenuManagerModal()" class="w-9 h-9 rounded-xl bg-emeraldBrand/10 hover:bg-emeraldBrand/20 font-extrabold text-emeraldDeep cursor-pointer">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-emeraldBrand/15 p-4 space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand">+ Yeni Ürün Ekle</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <select id="new-item-category" class="sm:col-span-4 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-bold text-emeraldDeep bg-creamWarm">
+            <option value="Waffle & Tatlılar">Waffle & Tatlılar</option>
+            <option value="Kahveler">Kahveler</option>
+            <option value="Meşrubatlar">Meşrubatlar</option>
+          </select>
+          <input id="new-item-name" type="text" placeholder="Ürün Adı (Örn: Lotus Waffle)" class="sm:col-span-5 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-bold text-emeraldDeep" />
+          <input id="new-item-price" type="number" min="1" placeholder="Fiyat (₺)" class="sm:col-span-3 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-extrabold text-emeraldDeep" />
+        </div>
+        <button type="button" onclick="addNewMenuItem()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl gold-gradient-btn text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+          Ürünü Menüye Ekle
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand">Mevcut Ürünler</h3>
+          <button type="button" onclick="resetMenuToDefaults()" class="text-[11px] font-bold text-red-700 underline cursor-pointer">
+            Varsayılanlara Sıfırla
+          </button>
+        </div>
+        <div id="manager-items-list" class="space-y-2 max-h-[38vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="rounded-2xl bg-emeraldDeep text-creamWarm p-4 space-y-2">
+        <label for="script-url-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-goldLight">
+          Google Apps Script Sadakat Bağlantı Adresi (Web App URL)
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="script-url-input" type="url" class="flex-1 rounded-xl bg-emeraldCard border border-goldAccent/40 px-3 py-2 text-xs text-creamWarm" />
+          <button type="button" onclick="saveScriptUrlSetting()" class="px-4 py-2 rounded-xl gold-gradient-btn text-xs font-extrabold cursor-pointer">
+            Adresi Kaydet
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. GÜN SONU Z-RAPORU MODALI -->
+  <div id="zreport-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="max-w-4xl mx-auto rounded-3xl bg-emeraldDeep gold-border p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-goldAccent/25 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-goldAccent">KASA & CİRO ÖZETİ</span>
+          <h2 class="font-serifLux text-xl sm:text-2xl font-extrabold text-creamWarm">Gün Sonu Z-Raporu</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyDailyZReportWhatsApp()" class="px-3.5 py-2 rounded-xl gold-gradient-btn text-xs font-extrabold cursor-pointer">
+            📋 WhatsApp Z-Raporu Kopyala
+          </button>
+          <button type="button" onclick="openResetDayConfirm()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold cursor-pointer">
+            🔄 Günü Kapat / Sıfırla
+          </button>
+          <button type="button" onclick="closeZReportModal()" class="w-9 h-9 rounded-xl bg-creamWarm/10 hover:bg-creamWarm/20 text-creamWarm font-extrabold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-creamWarm text-emeraldDeep p-4">
+          <span class="text-[10px] font-extrabold uppercase text-goldDark">Toplam Ciro</span>
+          <p id="zrep-total" class="font-serifLux text-2xl font-extrabold mt-1">0 ₺</p>
+          <p id="zrep-count" class="text-[11px] font-bold text-emeraldBrand/80 mt-0.5">0 adisyon</p>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
+          <span class="text-[10px] font-extrabold uppercase text-goldLight">💵 Nakit</span>
+          <p id="zrep-cash" class="font-serifLux text-2xl font-extrabold text-creamWarm mt-1">0 ₺</p>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
+          <span class="text-[10px] font-extrabold uppercase text-goldLight">💳 Kredi Kartı</span>
+          <p id="zrep-card" class="font-serifLux text-2xl font-extrabold text-creamWarm mt-1">0 ₺</p>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
+          <span class="text-[10px] font-extrabold uppercase text-goldLight">🪑 Masa / 🛵 Paket</span>
+          <p id="zrep-channel-split" class="text-xs font-extrabold text-creamWarm mt-2 leading-relaxed">
+            Masa: 0 ₺<br />Paket: 0 ₺
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-goldLight">Bugün Kapatılan Siparişler</h3>
+        <div id="zrep-receipts-list" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GÜNÜ SIFIRLA ONAY MODALI -->
+  <div id="reset-day-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="w-full max-w-md rounded-3xl bg-creamWarm text-emeraldDeep gold-border p-6 space-y-4 shadow-2xl">
+      <h3 class="font-serifLux text-xl font-extrabold text-emeraldDeep">Günü Kapat & Ciroyu Sıfırla</h3>
+      <p class="text-xs sm:text-sm text-emeraldDeep/85 leading-relaxed">
+        Bugünün Z-Raporu özetini panoya kopyalayıp gün sonu satış listesini sıfırlamak istiyor musunuz?
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="closeResetDayConfirm()" class="py-3 rounded-2xl bg-emeraldBrand/10 text-emeraldDeep text-xs font-extrabold cursor-pointer">Vazgeç</button>
+        <button type="button" onclick="confirmResetDay()" class="py-3 rounded-2xl bg-red-600 text-white text-xs font-extrabold cursor-pointer">Kopyala ve Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="pos-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full gold-gradient-btn text-xs sm:text-sm font-extrabold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[92%]">
+    İşlem tamamlandı
+  </div>
+
+  <script>
+    const STAFF_PIN = "1453";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbUevYP-w0Fa4kczOWta7NSAHwdQi1DFwsNAkfr6BhvKRNIiKaEZVv4OuOz13dqX4I/exec";
+
+    const KEYS = {
+      UNLOCKED: "ravello_pos_unlocked_v2",
+      MENU: "ravello_pos_menu_v2",
+      TABLES: "ravello_pos_tables_v2",
+      PAKETS: "ravello_pos_pakets_v2",
+      PAKET_SEQ: "ravello_pos_paket_seq_v2",
+      SALES: "ravello_pos_sales_v2",
+      CUSTOMERS: "ravello_pos_customers_v2",
+      SCRIPT_URL: "ravello_pos_script_url_v2"
+    };
+
+    const DEFAULT_MENU_ITEMS = [
+      { id: "w1", category: "Waffle & Tatlılar", name: "Kova Waffle", price: 220 },
+      { id: "w2", category: "Waffle & Tatlılar", name: "Pankek Waffle", price: 200 },
+      { id: "w3", category: "Waffle & Tatlılar", name: "Klasik Waffle", price: 190 },
+      { id: "w4", category: "Waffle & Tatlılar", name: "Brownie", price: 150 },
+      { id: "k1", category: "Kahveler", name: "Espresso", price: 70 },
+      { id: "k2", category: "Kahveler", name: "Americano", price: 85 },
+      { id: "k3", category: "Kahveler", name: "Latte", price: 95 },
+      { id: "k4", category: "Kahveler", name: "Cappuccino", price: 95 },
+      { id: "k5", category: "Kahveler", name: "Türk Kahvesi", price: 65 },
+      { id: "m1", category: "Meşrubatlar", name: "Su", price: 35 },
+      { id: "m2", category: "Meşrubatlar", name: "Meşrubat (Kola, Fanta, Sprite, Ice Tea)", price: 80 },
+      { id: "m3", category: "Meşrubatlar", name: "Sade Soda", price: 40 },
+      { id: "m4", category: "Meşrubatlar", name: "Meyveli Soda", price: 50 }
+    ];
+
+    let menuItems = [];
+    let tableOrders = {};
+    let paketOrders = [];
+    let paketCounter = 1;
+    let dailySales = [];
+    let customerDirectory = {};
+
+    let activeSelection = { kind: "table", id: "1" };
+    let activeCategory = "Waffle & Tatlılar";
+
+    // 1. PIN KİLİDİ
+    let lockPinBuffer = "";
+
+    function appendLockPin(digit) {
+      if (lockPinBuffer.length >= 4) return;
+      lockPinBuffer += digit;
+      document.getElementById("lock-pin-display").value = lockPinBuffer;
+      document.getElementById("lock-error-text").classList.add("hidden");
+
+      if (lockPinBuffer.length === 4) {
+        if (lockPinBuffer === STAFF_PIN) {
+          try { sessionStorage.setItem(KEYS.UNLOCKED, "true"); } catch (e) {}
+          unlockAppUI();
+        } else {
+          document.getElementById("lock-error-text").classList.remove("hidden");
+          setTimeout(() => {
+            lockPinBuffer = "";
+            document.getElementById("lock-pin-display").value = "";
+          }, 350);
+        }
+      }
+    }
+
+    function backspaceLockPin() {
+      lockPinBuffer = lockPinBuffer.slice(0, -1);
+      document.getElementById("lock-pin-display").value = lockPinBuffer;
+      document.getElementById("lock-error-text").classList.add("hidden");
+    }
+
+    function clearLockPin() {
+      lockPinBuffer = "";
+      document.getElementById("lock-pin-display").value = "";
+      document.getElementById("lock-error-text").classList.add("hidden");
+    }
+
+    function unlockAppUI() {
+      document.getElementById("pin-lock-screen").classList.add("hidden");
+      document.getElementById("pos-app").classList.remove("hidden");
+      renderAll();
+    }
+
+    function lockTerminal() {
+      try { sessionStorage.removeItem(KEYS.UNLOCKED); } catch (e) {}
+      lockPinBuffer = "";
+      document.getElementById("lock-pin-display").value = "";
+      document.getElementById("pos-app").classList.add("hidden");
+      document.getElementById("pin-lock-screen").classList.remove("hidden");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const lockScreen = document.getElementById("pin-lock-screen");
+      if (!lockScreen.classList.contains("hidden")) {
+        if (/^[0-9]$/.test(e.key)) appendLockPin(e.key);
+        else if (e.key === "Backspace") backspaceLockPin();
+        else if (e.key === "Escape") clearLockPin();
+      }
+    });
+
+    // 2. DEPOLAMA & REHBER
+    function loadAllState() {
+      try {
+        const savedMenu = JSON.parse(localStorage.getItem(KEYS.MENU) || "null");
+        menuItems = Array.isArray(savedMenu) && savedMenu.length ? savedMenu : [...DEFAULT_MENU_ITEMS];
+      } catch (e) { menuItems = [...DEFAULT_MENU_ITEMS]; }
+
+      try { tableOrders = JSON.parse(localStorage.getItem(KEYS.TABLES) || "{}") || {}; } catch (e) { tableOrders = {}; }
+      try { paketOrders = JSON.parse(localStorage.getItem(KEYS.PAKETS) || "[]") || []; } catch (e) { paketOrders = []; }
+      try { paketCounter = Number(localStorage.getItem(KEYS.PAKET_SEQ) || "1") || 1; } catch (e) { paketCounter = 1; }
+      try { dailySales = JSON.parse(localStorage.getItem(KEYS.SALES) || "[]") || []; } catch (e) { dailySales = []; }
+      try { customerDirectory = JSON.parse(localStorage.getItem(KEYS.CUSTOMERS) || "{}") || {}; } catch (e) { customerDirectory = {}; }
+    }
+
+    function saveTablesState() { try { localStorage.setItem(KEYS.TABLES, JSON.stringify(tableOrders)); } catch (e) {} }
+    function savePaketsState() {
+      try {
+        localStorage.setItem(KEYS.PAKETS, JSON.stringify(paketOrders));
+        localStorage.setItem(KEYS.PAKET_SEQ, String(paketCounter));
+      } catch (e) {}
+    }
+    function saveSalesState() { try { localStorage.setItem(KEYS.SALES, JSON.stringify(dailySales)); } catch (e) {} }
+    function saveMenuState() { try { localStorage.setItem(KEYS.MENU, JSON.stringify(menuItems)); } catch (e) {} }
+    function saveCustomerDirectoryState() {
+      try { localStorage.setItem(KEYS.CUSTOMERS, JSON.stringify(customerDirectory)); } catch (e) {}
+      updateCustomerBadgeCount();
+    }
+
+    function updateCustomerBadgeCount() {
+      const badgeEl = document.getElementById("saved-customer-badge");
+      if (badgeEl) {
+        badgeEl.textContent = `Rehber: ${Object.keys(customerDirectory).length} kayıtlı müşteri`;
+      }
+    }
+
+    function upsertCustomerRecordFromPaket(pkt) {
+      if (!pkt) return;
+      const digits = cleanPhoneDigits(pkt.phone);
+      if (digits.length < 10) return;
+
+      const name = (pkt.customerName || "").trim();
+      const address = (pkt.address || "").trim();
+      const deliveryNote = (pkt.deliveryNote || "").trim();
+      if (!name && !address && !deliveryNote) return;
+
+      const prev = customerDirectory[digits] || {};
+      customerDirectory[digits] = {
+        digits: digits,
+        name: name || prev.name || "",
+        phoneFormatted: formatDigitsAsPhone(digits),
+        address: address || prev.address || "",
+        deliveryNote: deliveryNote || prev.deliveryNote || "",
+        updatedAt: Date.now()
+      };
+      saveCustomerDirectoryState();
+    }
+
+    function applySavedCustomerToPaket(digits) {
+      const saved = customerDirectory[digits];
+      const pkt = getActiveOrderObj();
+      if (!saved || !pkt) return;
+
+      pkt.phone = saved.phoneFormatted;
+      pkt.customerName = saved.name || pkt.customerName;
+      pkt.address = saved.address || pkt.address;
+      pkt.deliveryNote = saved.deliveryNote || pkt.deliveryNote;
+
+      document.getElementById("pkg-customer-phone").value = pkt.phone;
+      document.getElementById("pkg-customer-name").value = pkt.customerName;
+      document.getElementById("pkg-customer-address").value = pkt.address;
+      document.getElementById("pkg-delivery-note").value = pkt.deliveryNote;
+      document.getElementById("loyalty-phone-input").value = pkt.phone;
+
+      const titleName = pkt.customerName.trim() ? `Paket #${pkt.seq} — ${pkt.customerName.trim()}` : `Paket #${pkt.seq}`;
+      document.getElementById("active-order-title").textContent = titleName;
+      document.getElementById("customer-match-suggestions").classList.add("hidden");
+
+      savePaketsState();
+      renderLeftPaketList();
+      showToast(`📇 Kayıtlı müşteri getirildi: ${saved.name || saved.phoneFormatted}`);
+    }
+
+    function renderCustomerSuggestions(rawDigits) {
+      const box = document.getElementById("customer-match-suggestions");
+      if (!box) return;
+      if (!rawDigits || rawDigits.length < 3) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const matches = Object.values(customerDirectory).filter((c) => c.digits && c.digits.includes(rawDigits)).slice(0, 4);
+      if (!matches.length) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      box.innerHTML = matches.map((c) => `
+        <button
+          type="button"
+          onclick="applySavedCustomerToPaket('${c.digits}')"
+          class="w-full text-left rounded-xl bg-emeraldDeep text-creamWarm hover:bg-emeraldBrand border border-goldAccent px-3 py-2 text-xs transition cursor-pointer flex items-center justify-between gap-2"
+        >
+          <div class="min-w-0">
+            <p class="font-extrabold text-goldLight truncate">${c.name || "İsimsiz Müşteri"} • ${c.phoneFormatted}</p>
+            <p class="text-[11px] text-creamWarm/80 truncate">📍 ${c.address || "Adres kayıtlı değil"}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-goldAccent text-emeraldDeep text-[10px] font-extrabold shrink-0">Doldur</span>
+        </button>
+      `).join("");
+    }
+
+    function getScriptUrl() {
+      try { return localStorage.getItem(KEYS.SCRIPT_URL) || DEFAULT_SCRIPT_URL; } catch (e) { return DEFAULT_SCRIPT_URL; }
+    }
+
+    // 3. YARDIMCILAR
+    function getItemsTotal(items) {
+      return Array.isArray(items) ? items.reduce((s, it) => s + (Number(it.price) * Number(it.qty)), 0) : 0;
+    }
+
+    function getItemsCount(items) {
+      return Array.isArray(items) ? items.reduce((s, it) => s + Number(it.qty), 0) : 0;
+    }
+
+    function formatElapsed(openedAt) {
+      if (!openedAt) return "Yeni";
+      const mins = Math.max(1, Math.floor((Date.now() - openedAt) / 60000));
+      return mins < 60 ? `${mins} dk` : `${Math.floor(mins / 60)} sa ${mins % 60} dk`;
+    }
+
+    function getActiveOrderObj() {
+      if (activeSelection.kind === "table") {
+        if (!tableOrders[activeSelection.id]) {
+          tableOrders[activeSelection.id] = { openedAt: null, items: [], note: "" };
+        }
+        return tableOrders[activeSelection.id];
+      }
+      return paketOrders.find((p) => p.id === activeSelection.id) || null;
+    }
+
+    // 4. RENDER
+    function renderAll() {
+      renderLeftTables();
+      renderLeftPaketList();
+      renderRightActivePanel();
+    }
+
+    function renderLeftTables() {
+      const grid = document.getElementById("tables-grid");
+      let occupiedCount = 0;
+
+      grid.innerHTML = Array.from({ length: 12 }, (_, idx) => {
+        const num = String(idx + 1);
+        const ord = tableOrders[num];
+        const isOccupied = ord && ord.items && ord.items.length > 0;
+        const total = isOccupied ? getItemsTotal(ord.items) : 0;
+        const isSelected = activeSelection.kind === "table" && activeSelection.id === num;
+
+        if (isOccupied) occupiedCount++;
+
+        return `
+          <button
+            type="button"
+            onclick="selectTable('${num}')"
+            class="${isOccupied ? "occupied-card" : "empty-card"} ${isSelected ? "selected-ring" : ""} rounded-2xl p-3 text-left flex flex-col justify-between min-h-[96px] transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="font-serifLux text-sm sm:text-base font-extrabold ${isOccupied ? "text-goldLight" : "text-creamWarm"}">Masa ${num}</span>
+              ${isOccupied
+                ? `<span class="px-1.5 py-0.5 rounded bg-goldAccent text-emeraldDeep text-[9px] font-extrabold">${formatElapsed(ord.openedAt)}</span>`
+                : `<span class="text-[10px] font-bold text-creamWarm/45">Boş</span>`}
+            </div>
+            <div class="mt-2">
+              ${isOccupied
+                ? `<p class="text-sm sm:text-base font-extrabold text-creamWarm">${total.toLocaleString("tr-TR")} ₺</p>
+                   <p class="text-[10px] text-goldLight/85 font-semibold">${getItemsCount(ord.items)} ürün</p>`
+                : `<p class="text-[10px] text-goldLight/60 font-semibold">+ Sipariş Aç</p>`}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("tables-summary-badge").textContent = `${occupiedCount} Dolu • ${12 - occupiedCount} Boş`;
+      const todayRev = dailySales.reduce((s, r) => s + Number(r.total || 0), 0);
+      document.getElementById("header-live-stats").innerHTML =
+        `Aktif Masa: <strong class="text-goldLight">${occupiedCount}/12</strong> • Aktif Paket: <strong class="text-goldLight">${paketOrders.length}</strong> • Bugün Ciro: <strong class="text-goldLight">${todayRev.toLocaleString("tr-TR")} ₺</strong>`;
+    }
+
+    function renderLeftPaketList() {
+      const container = document.getElementById("paket-orders-list");
+      if (!paketOrders.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-goldAccent/30 p-4 text-center space-y-2">
+            <p class="text-xs text-creamWarm/70">Şu an aktif telefon/paket siparişi bulunmuyor.</p>
+            <button type="button" onclick="createNewPaketOrder()" class="px-3.5 py-2 rounded-xl bg-emeraldCard hover:bg-emeraldBrand border border-goldAccent/40 text-goldLight text-xs font-extrabold cursor-pointer">
+              📞 Telefon Siparişi Oluştur
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = paketOrders.map((pkt) => {
+        const total = getItemsTotal(pkt.items);
+        const isSelected = activeSelection.kind === "paket" && activeSelection.id === pkt.id;
+        const displayTitle = pkt.customerName.trim() ? `Paket #${pkt.seq} — ${pkt.customerName.trim()}` : `Paket #${pkt.seq} (İsim Girilmedi)`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectPaketOrder('${pkt.id}')"
+            class="w-full occupied-card ${isSelected ? "selected-ring" : ""} rounded-2xl p-3.5 text-left transition cursor-pointer space-y-1.5"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-xs sm:text-sm text-goldLight truncate">🛵 ${displayTitle}</span>
+              <span class="px-2 py-0.5 rounded-full bg-goldAccent text-emeraldDeep text-[10px] font-extrabold shrink-0">${formatElapsed(pkt.openedAt)}</span>
+            </div>
+            <p class="text-[11px] text-creamWarm/80 truncate">📍 ${pkt.address.trim() || "Adres / Gel-Al bilgisi bekleniyor..."}</p>
+            <div class="flex items-center justify-between pt-1 border-t border-goldAccent/20 text-xs">
+              <span class="text-creamWarm/75 font-semibold">${pkt.phone || "Tel yok"} • ${getItemsCount(pkt.items)} ürün</span>
+              <span class="font-extrabold text-creamWarm">${total.toLocaleString("tr-TR")} ₺</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectTable(tableNum) {
+      activeSelection = { kind: "table", id: String(tableNum) };
+      document.getElementById("transfer-table-bar").classList.add("hidden");
+      document.getElementById("split-payment-box").classList.add("hidden");
+      renderAll();
+    }
+
+    function createNewPaketOrder() {
+      const newPkt = {
+        id: "pkt-" + Date.now(),
+        seq: paketCounter++,
+        openedAt: Date.now(),
+        customerName: "",
+        phone: "",
+        address: "",
+        deliveryNote: "",
+        kitchenNote: "",
+        items: []
+      };
+      paketOrders.unshift(newPkt);
+      savePaketsState();
+
+      activeSelection = { kind: "paket", id: newPkt.id };
+      document.getElementById("transfer-table-bar").classList.add("hidden");
+      document.getElementById("split-payment-box").classList.add("hidden");
+      renderAll();
+      showToast(`🛵 Paket #${newPkt.seq} açıldı!`);
+
+      setTimeout(() => {
+        const phoneInput = document.getElementById("pkg-customer-phone");
+        if (phoneInput) phoneInput.focus();
+      }, 100);
+    }
+
+    function selectPaketOrder(paketId) {
+      activeSelection = { kind: "paket", id: paketId };
+      document.getElementById("transfer-table-bar").classList.add("hidden");
+      document.getElementById("split-payment-box").classList.add("hidden");
+      renderAll();
+    }
+
+    function renderRightActivePanel() {
+      const paketCard = document.getElementById("paket-customer-card");
+      const transferBtn = document.getElementById("btn-transfer-table");
+
+      if (activeSelection.kind === "table") {
+        const ord = getActiveOrderObj();
+        const isOccupied = ord && ord.items && ord.items.length > 0;
+        document.getElementById("active-order-badge").textContent = `Masa ${activeSelection.id}`;
+        document.getElementById("active-order-title").textContent = `Masa ${activeSelection.id} Adisyonu`;
+        document.getElementById("active-order-meta").textContent = isOccupied ? `Açık Süre: ${formatElapsed(ord.openedAt)}` : "Durum: Boş Masa";
+        paketCard.classList.add("hidden");
+        transferBtn.style.display = "inline-flex";
+        document.getElementById("kitchen-note-input").value = ord.note || "";
+      } else {
+        const pkt = getActiveOrderObj();
+        if (!pkt) { selectTable("1"); return; }
+        const titleName = pkt.customerName.trim() ? `Paket #${pkt.seq} — ${pkt.customerName.trim()}` : `Paket #${pkt.seq}`;
+        document.getElementById("active-order-badge").textContent = `🛵 Paket #${pkt.seq}`;
+        document.getElementById("active-order-title").textContent = titleName;
+        document.getElementById("active-order-meta").textContent = `Alo Gelsin Siparişi • Açık Süre: ${formatElapsed(pkt.openedAt)}`;
+
+        paketCard.classList.remove("hidden");
+        transferBtn.style.display = "none";
+        updateCustomerBadgeCount();
+        document.getElementById("customer-match-suggestions").classList.add("hidden");
+
+        document.getElementById("pkg-customer-name").value = pkt.customerName || "";
+        document.getElementById("pkg-customer-phone").value = pkt.phone || "";
+        document.getElementById("pkg-customer-address").value = pkt.address || "";
+        document.getElementById("pkg-delivery-note").value = pkt.deliveryNote || "";
+        document.getElementById("kitchen-note-input").value = pkt.kitchenNote || "";
+
+        if (pkt.phone) document.getElementById("loyalty-phone-input").value = pkt.phone;
+      }
+
+      renderMenuCategories();
+      renderMenuItemsGrid();
+      renderOrderItemsList();
+    }
+
+    function updatePaketCustomerField(field, value) {
+      if (activeSelection.kind !== "paket") return;
+      const pkt = getActiveOrderObj();
+      if (!pkt) return;
+      pkt[field] = value;
+      savePaketsState();
+      upsertCustomerRecordFromPaket(pkt);
+
+      if (field === "customerName") {
+        const titleName = value.trim() ? `Paket #${pkt.seq} — ${value.trim()}` : `Paket #${pkt.seq}`;
+        document.getElementById("active-order-title").textContent = titleName;
+      }
+      renderLeftPaketList();
+    }
+
+    function handlePaketPhoneInput(el) {
+      formatPhoneInputEl(el);
+      const digits = cleanPhoneDigits(el.value);
+      const pkt = getActiveOrderObj();
+      if (!pkt) return;
+
+      pkt.phone = el.value;
+      document.getElementById("loyalty-phone-input").value = el.value;
+      renderCustomerSuggestions(digits);
+
+      if (digits.length === 11 && customerDirectory[digits]) {
+        applySavedCustomerToPaket(digits);
+      } else {
+        upsertCustomerRecordFromPaket(pkt);
+        savePaketsState();
+        renderLeftPaketList();
+      }
+    }
+
+    function updateKitchenNote(val) {
+      const ord = getActiveOrderObj();
+      if (!ord) return;
+      if (activeSelection.kind === "table") { ord.note = val; saveTablesState(); }
+      else { ord.kitchenNote = val; savePaketsState(); }
+    }
+
+    // WHATSAPP & KURYE FİŞİ
+    function buildCourierSlipText() {
+      if (activeSelection.kind !== "paket") return "";
+      const pkt = getActiveOrderObj();
+      if (!pkt) return "";
+
+      const total = getItemsTotal(pkt.items);
+      const itemsText = pkt.items.length
+        ? pkt.items.map((i) => `• ${i.qty}x ${i.name} (${(i.qty * i.price).toLocaleString("tr-TR")} ₺)`).join("\n")
+        : "• (Henüz ürün eklenmedi)";
+
+      return [
+        `🛵 *RAVELLO CAFE — ALO GELSİN PAKET FİŞİ*`,
+        `📦 Sipariş No: *Paket #${pkt.seq}*`,
+        `👤 Müşteri: *${pkt.customerName.trim() || "Belirtilmedi"}*`,
+        `📞 Telefon: ${pkt.phone.trim() || "Belirtilmedi"}`,
+        `📍 Adres: *${pkt.address.trim() || "Gel-Al / Adres Girilmedi"}*`,
+        pkt.deliveryNote.trim() ? `📝 Kurye/Ödeme Notu: *${pkt.deliveryNote.trim()}*` : null,
+        `--------------------------`,
+        itemsText,
+        `--------------------------`,
+        `💰 *TAHSİL EDİLECEK TUTAR: ${total.toLocaleString("tr-TR")} ₺*`
+      ].filter(Boolean).join("\n");
+    }
+
+    function copyCourierWhatsAppSlip() {
+      const text = buildCourierSlipText();
+      if (!text) return;
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("📲 Kurye / WhatsApp teslimat fişi kopyalandı!");
+    }
+
+    function openWhatsAppDirectShare() {
+      const text = buildCourierSlipText();
+      if (!text) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // MENÜ & SEPET
+    function renderMenuCategories() {
+      const cats = [...new Set(menuItems.map((m) => m.category))];
+      if (!cats.includes(activeCategory) && cats.length) activeCategory = cats[0];
+      document.getElementById("menu-category-tabs").innerHTML = cats.map((cat) => `
+        <button
+          type="button"
+          onclick="selectMenuCategory('${cat.replace(/'/g, "\\'")}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${cat === activeCategory ? "gold-gradient-btn text-emeraldDeep" : "bg-emeraldCard hover:bg-emeraldBrand border border-goldAccent/35 text-creamWarm"}"
+        >${cat}</button>
+      `).join("");
+    }
+
+    function selectMenuCategory(cat) {
+      activeCategory = cat;
+      renderMenuCategories();
+      renderMenuItemsGrid();
+    }
+
+    function renderMenuItemsGrid() {
+      const items = menuItems.filter((m) => m.category === activeCategory);
+      document.getElementById("menu-items-grid").innerHTML = items.map((item) => `
+        <button
+          type="button"
+          onclick="addMenuItemToActiveOrder('${item.id}')"
+          class="rounded-2xl bg-emeraldCard hover:bg-emeraldBrand active:scale-95 border border-goldAccent/35 hover:border-goldAccent p-3 text-left flex flex-col justify-between min-h-[78px] transition cursor-pointer"
+        >
+          <span class="text-xs font-extrabold text-creamWarm leading-snug">${item.name}</span>
+          <div class="flex items-center justify-between mt-2 pt-1 border-t border-goldAccent/20">
+            <span class="text-xs font-extrabold text-goldLight">${Number(item.price).toLocaleString("tr-TR")} ₺</span>
+            <span class="w-5 h-5 rounded-md bg-goldAccent text-emeraldDeep font-extrabold text-xs flex items-center justify-center">+</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function addMenuItemToActiveOrder(itemId) {
+      const prod = menuItems.find((m) => m.id === itemId);
+      const ord = getActiveOrderObj();
+      if (!prod || !ord) return;
+
+      if (activeSelection.kind === "table" && !ord.items.length) ord.openedAt = Date.now();
+      const existing = ord.items.find((i) => i.id === itemId);
+      if (existing) existing.qty += 1;
+      else ord.items.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+
+      if (activeSelection.kind === "table") saveTablesState();
+      else savePaketsState();
+      renderAll();
+    }
+
+    function changeActiveOrderItemQty(itemId, delta) {
+      const ord = getActiveOrderObj();
+      if (!ord) return;
+      const idx = ord.items.findIndex((i) => i.id === itemId);
+      if (idx === -1) return;
+
+      ord.items[idx].qty += delta;
+      if (ord.items[idx].qty <= 0) ord.items.splice(idx, 1);
+
+      if (activeSelection.kind === "table") {
+        if (!ord.items.length) delete tableOrders[activeSelection.id];
+        saveTablesState();
+      } else {
+        savePaketsState();
+      }
+      renderAll();
+    }
+
+    function renderOrderItemsList() {
+      const ord = getActiveOrderObj();
+      const items = ord ? ord.items : [];
+      const total = getItemsTotal(items);
+
+      document.getElementById("order-item-count").textContent = `${getItemsCount(items)} Ürün`;
+      document.getElementById("order-grand-total").textContent = `${total.toLocaleString("tr-TR")} ₺`;
+
+      const container = document.getElementById("order-items-list");
+      if (!items.length) {
+        container.innerHTML = `<p class="text-xs text-emeraldBrand/60 italic py-6 text-center">Sol taraftan ürün dokunarak adisyona ekleyin.</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map((it) => `
+        <div class="rounded-xl bg-white border border-emeraldBrand/15 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-emeraldDeep truncate">${it.name}</p>
+            <p class="text-[11px] font-semibold text-emeraldBrand/75">${it.qty} × ${it.price} ₺ = <strong class="text-emeraldDeep">${(it.qty * it.price).toLocaleString("tr-TR")} ₺</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeActiveOrderItemQty('${it.id}', -1)" class="w-6 h-6 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 font-extrabold text-xs flex items-center justify-center cursor-pointer">−</button>
+            <span class="w-4 text-center text-xs font-extrabold text-emeraldDeep">${it.qty}</span>
+            <button type="button" onclick="changeActiveOrderItemQty('${it.id}', 1)" class="w-6 h-6 rounded-lg bg-emeraldBrand text-goldLight font-extrabold text-xs flex items-center justify-center cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // MASA TAŞIMA & İPTAL
+    function toggleTransferBar() {
+      if (activeSelection.kind !== "table") return;
+      const bar = document.getElementById("transfer-table-bar");
+      if (!bar.classList.contains("hidden")) { bar.classList.add("hidden"); return; }
+
+      const ord = tableOrders[activeSelection.id];
+      if (!ord || !ord.items.length) { showToast("Taşınacak aktif ürün bulunmuyor."); return; }
+
+      const emptyTables = [];
+      for (let i = 1; i <= 12; i++) {
+        const k = String(i);
+        if (k !== activeSelection.id && (!tableOrders[k] || !tableOrders[k].items.length)) emptyTables.push(k);
+      }
+      if (!emptyTables.length) { showToast("Şu anda boş masa bulunmuyor."); return; }
+
+      document.getElementById("transfer-target-select").innerHTML = emptyTables.map((k) => `<option value="${k}">Masa ${k}</option>`).join("");
+      bar.classList.remove("hidden");
+    }
+
+    function confirmTransferTable() {
+      const target = document.getElementById("transfer-target-select").value;
+      if (!target || activeSelection.kind !== "table") return;
+      tableOrders[target] = { ...tableOrders[activeSelection.id] };
+      delete tableOrders[activeSelection.id];
+      saveTablesState();
+      showToast(`Masa ${activeSelection.id} → Masa ${target} konumuna taşındı.`);
+      selectTable(target);
+    }
+
+    function cancelOrClearActiveOrder() {
+      if (activeSelection.kind === "table") {
+        delete tableOrders[activeSelection.id];
+        saveTablesState();
+        showToast(`Masa ${activeSelection.id} temizlendi.`);
+        renderAll();
+      } else {
+        paketOrders = paketOrders.filter((p) => p.id !== activeSelection.id);
+        savePaketsState();
+        showToast("Paket siparişi kaldırıldı.");
+        if (paketOrders.length) selectPaketOrder(paketOrders[0].id);
+        else selectTable("1");
+      }
+    }
+
+    // ÖDEME & KAPATMA
+    function toggleSplitPayment() {
+      const box = document.getElementById("split-payment-box");
+      const ord = getActiveOrderObj();
+      const total = ord ? getItemsTotal(ord.items) : 0;
+      if (total <= 0) { showToast("Ödeme almak için önce ürün eklemelisiniz."); return; }
+
+      if (box.classList.contains("hidden")) {
+        box.classList.remove("hidden");
+        document.getElementById("split-cash-input").value = Math.floor(total / 2);
+        syncSplitCardAmount();
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function syncSplitCardAmount() {
+      const ord = getActiveOrderObj();
+      const total = ord ? getItemsTotal(ord.items) : 0;
+      let cash = Number(document.getElementById("split-cash-input").value) || 0;
+      if (cash < 0) cash = 0;
+      if (cash > total) cash = total;
+      document.getElementById("split-cash-input").value = cash;
+      document.getElementById("split-card-input").value = total - cash;
+    }
+
+    function checkoutActiveOrder(method) {
+      const ord = getActiveOrderObj();
+      const total = ord ? getItemsTotal(ord.items) : 0;
+      if (!ord || !ord.items.length || total <= 0) { showToast("Kapatılacak aktif sipariş bulunmuyor."); return; }
+
+      let cashAmount = 0, cardAmount = 0, methodLabel = "";
+      if (method === "cash") { cashAmount = total; methodLabel = "Nakit"; }
+      else if (method === "card") { cardAmount = total; methodLabel = "Kredi Kartı"; }
+      else {
+        cashAmount = Number(document.getElementById("split-cash-input").value) || 0;
+        cardAmount = total - cashAmount;
+        methodLabel = `Parçalı (${cashAmount}₺ Nakit + ${cardAmount}₺ Kart)`;
+      }
+
+      const isPaket = activeSelection.kind === "paket";
+      if (isPaket) upsertCustomerRecordFromPaket(ord);
+
+      const label = isPaket
+        ? `Paket #${ord.seq}${ord.customerName.trim() ? " (" + ord.customerName.trim() + ")" : ""}`
+        : `Masa ${activeSelection.id}`;
+
+      dailySales.unshift({
+        id: "FIS-" + Date.now().toString().slice(-6),
+        channel: isPaket ? "paket" : "table",
+        label: label,
+        items: ord.items.map((i) => ({ ...i })),
+        total: total,
+        cashAmount: cashAmount,
+        cardAmount: cardAmount,
+        method: methodLabel,
+        closedAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveSalesState();
+
+      if (isPaket) {
+        paketOrders = paketOrders.filter((p) => p.id !== activeSelection.id);
+        savePaketsState();
+        showToast(`✅ ${label} hesabı kapatıldı (${total.toLocaleString("tr-TR")} ₺)`);
+        document.getElementById("loyalty-phone-input").value = "";
+        if (paketOrders.length) selectPaketOrder(paketOrders[0].id);
+        else selectTable("1");
+      } else {
+        delete tableOrders[activeSelection.id];
+        saveTablesState();
+        showToast(`✅ ${label} hesabı kapatıldı (${total.toLocaleString("tr-TR")} ₺)`);
+        document.getElementById("loyalty-phone-input").value = "";
+        renderAll();
+      }
+    }
+
+    // TELEFON FORMAT & SADAKAT
+    function cleanPhoneDigits(raw) {
+      let digits = (raw || "").replace(/\D/g, "");
+      if (digits.startsWith("90") && digits.length === 12) digits = "0" + digits.slice(2);
+      else if (digits.length === 10 && digits.startsWith("5")) digits = "0" + digits;
+      return digits.slice(0, 11);
+    }
+
+    function formatDigitsAsPhone(d) {
+      if (d.length <= 4) return d;
+      if (d.length <= 7) return `${d.slice(0, 4)} ${d.slice(4)}`;
+      if (d.length <= 9) return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}`;
+      return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9, 11)}`;
+    }
+
+    function formatPhoneInputEl(el) {
+      el.value = formatDigitsAsPhone(cleanPhoneDigits(el.value));
+    }
+
+    async function sendLoyaltyStamp(type) {
+      const phone = cleanPhoneDigits(document.getElementById("loyalty-phone-input").value);
+      if (phone.length !== 11 || !phone.startsWith("05")) {
+        showToast("Sadakat damgası için geçerli bir 05XX numarası giriniz.");
+        return;
+      }
+
+      const customerName = activeSelection.kind === "paket" ? (getActiveOrderObj()?.customerName || "").trim() : "";
+      const labelTr = type === "waffle" ? "Waffle" : "Kahve";
+      showToast(`⏳ ${labelTr} damgası işleniyor...`);
+
+      try {
+        const res = await fetch(getScriptUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ pin: STAFF_PIN, phone: phone, name: customerName, type: type, action: "add" })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Hata");
+        const newCount = Number(data[type]) || 1;
+        showToast(newCount >= 7 ? `🎉 ${phone} için 7/7 tamamlandı! Hediye ${labelTr} hakkı!` : `🎁 +1 ${labelTr} damgası işlendi (${newCount}/7).`);
+      } catch (err) {
+        showToast("⚠️ Sadakat sunucusuna ulaşılamadı.");
+      }
+    }
+
+    // MENÜ YÖNETİMİ
+    function openMenuManagerModal() {
+      document.getElementById("script-url-input").value = getScriptUrl();
+      renderManagerItemsList();
+      document.getElementById("menu-manager-modal").classList.remove("hidden");
+    }
+
+    function closeMenuManagerModal() {
+      document.getElementById("menu-manager-modal").classList.add("hidden");
+      renderMenuCategories();
+      renderMenuItemsGrid();
+    }
+
+    function renderManagerItemsList() {
+      document.getElementById("manager-items-list").innerHTML = menuItems.map((item) => `
+        <div class="rounded-2xl bg-white border border-emeraldBrand/15 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold uppercase text-goldDark block">${item.category}</span>
+            <span class="font-extrabold text-emeraldDeep">${item.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="edit-price-${item.id}" type="number" min="1" value="${item.price}" class="w-20 rounded-xl border border-emeraldBrand/25 px-2.5 py-1 text-right font-extrabold text-emeraldDeep" />
+            <span class="font-bold text-emeraldDeep">₺</span>
+            <button type="button" onclick="updateMenuItemPrice('${item.id}')" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-goldLight font-extrabold cursor-pointer">Kaydet</button>
+            <button type="button" onclick="deleteMenuItem('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-100 text-red-700 font-extrabold cursor-pointer">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addNewMenuItem() {
+      const cat = document.getElementById("new-item-category").value;
+      const name = document.getElementById("new-item-name").value.trim();
+      const price = Number(document.getElementById("new-item-price").value);
+      if (!name || price <= 0) { showToast("Lütfen geçerli ürün adı ve fiyat giriniz."); return; }
+
+      menuItems.push({ id: "custom-" + Date.now(), category: cat, name: name, price: price });
+      saveMenuState();
+      document.getElementById("new-item-name").value = "";
+      document.getElementById("new-item-price").value = "";
+      renderManagerItemsList();
+      showToast(`✅ "${name}" (${price} ₺) menüye eklendi.`);
+    }
+
+    function updateMenuItemPrice(itemId) {
+      const val = Number(document.getElementById(`edit-price-${itemId}`).value);
+      if (val <= 0) return;
+      const item = menuItems.find((i) => i.id === itemId);
+      if (item) { item.price = val; saveMenuState(); showToast(`✅ "${item.name}" fiyatı ${val} ₺ güncellendi.`); }
+    }
+
+    function deleteMenuItem(itemId) {
+      menuItems = menuItems.filter((i) => i.id !== itemId);
+      saveMenuState();
+      renderManagerItemsList();
+      showToast("Ürün menüden silindi.");
+    }
+
+    function resetMenuToDefaults() {
+      menuItems = [...DEFAULT_MENU_ITEMS];
+      saveMenuState();
+      renderManagerItemsList();
+      showToast("Menü varsayılan fiyatlara sıfırlandı.");
+    }
+
+    function saveScriptUrlSetting() {
+      const url = document.getElementById("script-url-input").value.trim();
+      if (!url) return;
+      try { localStorage.setItem(KEYS.SCRIPT_URL, url); } catch (e) {}
+      showToast("✅ Sadakat bağlantı adresi kaydedildi.");
+    }
+
+    // Z-RAPORU
+    function openZReportModal() { renderZReportModal(); document.getElementById("zreport-modal").classList.remove("hidden"); }
+    function closeZReportModal() { document.getElementById("zreport-modal").classList.add("hidden"); }
+
+    function renderZReportModal() {
+      const totalRev = dailySales.reduce((s, r) => s + Number(r.total || 0), 0);
+      const cashRev = dailySales.reduce((s, r) => s + Number(r.cashAmount || 0), 0);
+      const cardRev = dailySales.reduce((s, r) => s + Number(r.cardAmount || 0), 0);
+      const tableRev = dailySales.filter((r) => r.channel !== "paket").reduce((s, r) => s + Number(r.total || 0), 0);
+      const paketRev = dailySales.filter((r) => r.channel === "paket").reduce((s, r) => s + Number(r.total || 0), 0);
+
+      document.getElementById("zrep-total").textContent = `${totalRev.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("zrep-count").textContent = `${dailySales.length} kapatılan adisyon`;
+      document.getElementById("zrep-cash").textContent = `${cashRev.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("zrep-card").textContent = `${cardRev.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("zrep-channel-split").innerHTML = `Masa: ${tableRev.toLocaleString("tr-TR")} ₺<br />Paket: ${paketRev.toLocaleString("tr-TR")} ₺`;
+
+      const listEl = document.getElementById("zrep-receipts-list");
+      listEl.innerHTML = !dailySales.length
+        ? `<p class="text-xs text-creamWarm/60 italic py-4 text-center">Henüz kapatılmış adisyon bulunmuyor.</p>`
+        : dailySales.map((r) => `
+          <div class="rounded-2xl bg-emeraldCard/85 border border-goldAccent/25 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-goldAccent text-emeraldDeep font-extrabold">${r.label}</span>
+                <span class="text-creamWarm/75 font-semibold">${r.closedAt} • ${r.method}</span>
+              </div>
+              <p class="text-creamWarm/85 text-[11px]">${(r.items || []).map((i) => `${i.qty}× ${i.name}`).join(", ")}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-serifLux text-base font-extrabold text-goldLight">${Number(r.total).toLocaleString("tr-TR")} ₺</span>
+              <button type="button" onclick="voidReceipt('${r.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-200 text-[11px] font-bold cursor-pointer">İptal</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function voidReceipt(id) {
+      dailySales = dailySales.filter((r) => r.id !== id);
+      saveSalesState();
+      renderZReportModal();
+      renderLeftTables();
+      showToast("Fiş rapordan iptal edildi.");
+    }
+
+    function buildZReportText() {
+      const today = new Date().toLocaleDateString("tr-TR");
+      const totalRev = dailySales.reduce((s, r) => s + Number(r.total || 0), 0);
+      const cashRev = dailySales.reduce((s, r) => s + Number(r.cashAmount || 0), 0);
+      const cardRev = dailySales.reduce((s, r) => s + Number(r.cardAmount || 0), 0);
+      const tableRev = dailySales.filter((r) => r.channel !== "paket").reduce((s, r) => s + Number(r.total || 0), 0);
+      const paketRev = dailySales.filter((r) => r.channel === "paket").reduce((s, r) => s + Number(r.total || 0), 0);
+
+      return [
+        `📊 *RAVELLO CAFE — GÜN SONU Z-RAPORU*`,
+        `📅 Tarih: ${today}`,
+        `🧾 Kapatılan Sipariş: ${dailySales.length} adet`,
+        `🪑 Masa Cirosu: ${tableRev.toLocaleString("tr-TR")} ₺`,
+        `🛵 Alo Gelsin / Paket Cirosu: ${paketRev.toLocaleString("tr-TR")} ₺`,
+        `💵 Nakit: ${cashRev.toLocaleString("tr-TR")} ₺`,
+        `💳 Kredi Kartı: ${cardRev.toLocaleString("tr-TR")} ₺`,
+        `💰 *GENEL TOPLAM CİRO: ${totalRev.toLocaleString("tr-TR")} ₺*`
+      ].join("\n");
+    }
+
+    function copyDailyZReportWhatsApp() {
+      const temp = document.createElement("textarea");
+      temp.value = buildZReportText();
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("📋 Gün sonu Z-Raporu kopyalandı!");
+    }
+
+    function openResetDayConfirm() { const m = document.getElementById("reset-day-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeResetDayConfirm() { const m = document.getElementById("reset-day-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function confirmResetDay() {
+      copyDailyZReportWhatsApp();
+      dailySales = [];
+      saveSalesState();
+      closeResetDayConfirm();
+      renderZReportModal();
+      renderLeftTables();
+      showToast("✅ Z-Raporu kopyalandı ve yeni gün sıfırlandı.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("pos-toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2800);
+    }
+
+    window.onload = function () {
+      loadAllState();
+      try { if (sessionStorage.getItem(KEYS.UNLOCKED) === "true") unlockAppUI(); } catch (e) {}
+      setInterval(() => {
+        if (!document.getElementById("pos-app").classList.contains("hidden")) {
+          renderLeftTables();
+          renderLeftPaketList();
+        }
+      }, 60000);
+    };
+  </script>
+</body>
+</html>
