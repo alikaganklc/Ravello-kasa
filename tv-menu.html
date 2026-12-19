@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ravello Cafe | 55" Dijital TV Menü</title>
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -18,19 +18,19 @@
             theme: {
                 extend: {
                     colors: {
-                        emeraldDeep: '#071912',
-                        emeraldRich: '#0E291F',
-                        emeraldLight: '#184232',
-                        ravelloGold: '#C99E48',
-                        ravelloGoldLight: '#E5C67E',
-                        ravelloGoldMuted: '#9A7832',
-                        warmCream: '#FBF8F3',
-                        warmBeige: '#F2ECE1'
+                        emeraldDeep: '#071914',
+                        emeraldRich: '#0E2921',
+                        emeraldCard: '#0A211A',
+                        ravelloGold: '#C99E4C',
+                        ravelloGoldLight: '#E6C87D',
+                        ravelloGoldMuted: '#8C6C30',
+                        warmCream: '#F5EFE0',
+                        warmMuted: '#CFC5B2'
                     },
                     fontFamily: {
                         display: ['"Cinzel"', 'Georgia', 'serif'],
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif']
                     }
                 }
             }
@@ -38,425 +38,372 @@
     </script>
 
     <style>
-        /* Emerald Green Marble & Gold Vein Background */
-        .tv-marble-bg {
-            background-color: #071912;
-            background-image:
-                radial-gradient(ellipse at 12% 18%, rgba(24, 66, 50, 0.65) 0%, transparent 50%),
-                radial-gradient(ellipse at 88% 82%, rgba(14, 41, 31, 0.9) 0%, transparent 55%),
-                linear-gradient(122deg, transparent 20%, rgba(201, 158, 72, 0.08) 22%, rgba(255, 255, 255, 0.035) 22.4%, transparent 24%),
-                linear-gradient(48deg, transparent 54%, rgba(201, 158, 72, 0.07) 56%, transparent 58%),
-                linear-gradient(155deg, transparent 72%, rgba(229, 198, 126, 0.05) 74%, transparent 76%);
-        }
-
-        .glass-panel {
-            background: rgba(14, 41, 31, 0.62);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(201, 158, 72, 0.28);
-            box-shadow: inset 0 1px 0 rgba(229, 198, 126, 0.18), 0 20px 45px rgba(0, 0, 0, 0.35);
-        }
-
-        .waffle-highlight {
-            background: linear-gradient(135deg, rgba(201, 158, 72, 0.18) 0%, rgba(14, 41, 31, 0.78) 100%);
-            border: 1px solid rgba(229, 198, 126, 0.55);
-            box-shadow: 0 0 30px rgba(201, 158, 72, 0.16);
-        }
-
-        /* Slide transitions */
-        .tv-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(14px) scale(0.99);
-            transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
-                        transform 0.75s cubic-bezier(0.4, 0, 0.2, 1),
-                        visibility 0.75s;
-        }
-
-        .tv-slide.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        /* Dotted price leader for TV readability */
-        .dot-leader {
-            flex: 1 1 auto;
-            border-bottom: 1.5px dotted rgba(201, 158, 72, 0.35);
-            margin: 0 0.7rem;
-            transform: translateY(-0.32rem);
-        }
-
+        /* Reset & lock to 100vw x 100vh with zero scrolling */
         html, body {
-            overflow: hidden;
             width: 100vw;
             height: 100vh;
             margin: 0;
             padding: 0;
-            background-color: #071912;
+            overflow: hidden;
+            background-color: #071914;
         }
 
-        #progress-bar {
-            transition: width 0.1s linear;
+        /* Emerald green marble base with subtle gold veining */
+        .tv-marble-bg {
+            position: relative;
+            background-color: #071914;
+            background-image:
+                radial-gradient(ellipse at 18% 12%, rgba(20, 62, 48, 0.65) 0%, transparent 52%),
+                radial-gradient(ellipse at 82% 88%, rgba(14, 41, 33, 0.92) 0%, transparent 55%),
+                linear-gradient(128deg, transparent 20%, rgba(201, 158, 76, 0.08) 22%, rgba(255, 255, 255, 0.025) 22.5%, transparent 24.5%),
+                linear-gradient(48deg, transparent 50%, rgba(201, 158, 76, 0.065) 52.5%, transparent 55%),
+                linear-gradient(156deg, transparent 72%, rgba(230, 200, 125, 0.055) 74.5%, transparent 77%);
         }
 
-        @keyframes pulseGold {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 198, 126, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(229, 198, 126, 0); }
-        }
-        .badge-new {
-            animation: pulseGold 2.2s infinite;
+        /* Subtle, slow breathing gold/emerald shimmer overlay */
+        .marble-shimmer {
+            position: fixed;
+            inset: -25%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 30% 35%, rgba(201, 158, 76, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 72% 65%, rgba(18, 74, 56, 0.22) 0%, transparent 50%);
+            animation: breatheShimmer 14s ease-in-out infinite alternate;
         }
 
-        /* Subtle custom scrollbar for Admin Modal */
+        @keyframes breatheShimmer {
+            0% {
+                opacity: 0.45;
+                transform: scale(1) translate3d(-1.5%, -1%, 0);
+            }
+            100% {
+                opacity: 0.95;
+                transform: scale(1.06) translate3d(1.5%, 1.2%, 0);
+            }
+        }
+
+        /* Glassmorphic emerald panels */
+        .menu-panel {
+            background: rgba(10, 33, 26, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 158, 76, 0.26);
+            box-shadow: inset 0 1px 0 rgba(230, 200, 125, 0.14), 0 14px 34px rgba(0, 0, 0, 0.38);
+        }
+
+        .menu-panel-center {
+            background: linear-gradient(180deg, rgba(201, 158, 76, 0.11) 0%, rgba(10, 33, 26, 0.86) 100%);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(230, 200, 125, 0.56);
+            box-shadow: inset 0 1px 0 rgba(230, 200, 125, 0.28), 0 0 32px rgba(201, 158, 76, 0.15);
+        }
+
+        /* Gold plexiglass signature item highlight with soft pulsing glow */
+        .signature-card {
+            background: linear-gradient(135deg, rgba(201, 158, 76, 0.16) 0%, rgba(14, 41, 33, 0.72) 100%);
+            border: 1px solid rgba(230, 200, 125, 0.65);
+            box-shadow: 0 0 14px rgba(201, 158, 76, 0.22), inset 0 1px 0 rgba(230, 200, 125, 0.32);
+            animation: signatureGlow 4.5s ease-in-out infinite;
+        }
+
+        @keyframes signatureGlow {
+            0%, 100% {
+                border-color: rgba(230, 200, 125, 0.52);
+                box-shadow: 0 0 10px rgba(201, 158, 76, 0.16), inset 0 1px 0 rgba(230, 200, 125, 0.22);
+            }
+            50% {
+                border-color: rgba(230, 200, 125, 0.92);
+                box-shadow: 0 0 20px rgba(201, 158, 76, 0.34), inset 0 1px 0 rgba(230, 200, 125, 0.45);
+            }
+        }
+
+        /* Dotted price leader */
+        .dot-leader {
+            flex: 1 1 auto;
+            min-width: 12px;
+            border-bottom: 1px dotted rgba(201, 158, 76, 0.35);
+            margin: 0 0.45rem;
+            transform: translateY(-0.24rem);
+        }
+
+        /* Bottom scrolling marquee ticker */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 36s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Floating management bar auto-hide */
+        #floating-controls {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        #floating-controls.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px);
+        }
+
+        /* Modal custom scrollbar */
         .admin-scroll::-webkit-scrollbar {
             width: 6px;
         }
         .admin-scroll::-webkit-scrollbar-track {
-            background: rgba(7, 25, 18, 0.6);
+            background: rgba(7, 25, 20, 0.65);
             border-radius: 999px;
         }
         .admin-scroll::-webkit-scrollbar-thumb {
-            background: rgba(201, 158, 72, 0.55);
+            background: rgba(201, 158, 76, 0.55);
             border-radius: 999px;
         }
         .admin-scroll::-webkit-scrollbar-thumb:hover {
-            background: #E5C67E;
+            background: #E6C87D;
         }
     </style>
 </head>
-<body class="tv-marble-bg text-warmCream font-sans select-none flex flex-col justify-between h-screen w-screen overflow-hidden">
+<body class="tv-marble-bg text-warmCream font-sans select-none flex flex-col h-screen w-screen overflow-hidden">
 
-    <!-- HEADER: Logo + Active Slide Title + Live Clock -->
-    <header class="relative z-20 px-6 lg:px-12 pt-4 pb-3 flex items-center justify-between border-b border-ravelloGold/25 bg-emeraldDeep/70 backdrop-blur-md shrink-0">
-        <!-- Left: Ravello SVG Silhouette & Brand Name -->
-        <div class="flex items-center space-x-4 lg:space-x-5">
-            <div class="w-16 lg:w-20 h-11 lg:h-12 flex items-center justify-center rounded-xl bg-emeraldRich/90 border border-ravelloGold/45 shadow-[0_0_20px_rgba(201,158,72,0.2)] px-2">
-                <svg class="w-full h-auto text-ravelloGold" viewBox="0 0 320 125" fill="currentColor" aria-hidden="true">
-                    <path d="M25 112h270v3H25v-3z"/>
-                    <path d="M40 110V94h18v16H40zm4-12v4h4v-4h-4zm8 0v4h4v-4h-4z"/>
-                    <path d="M62 110V84l10-6 10 6v26H62zm6-16v6h8v-6h-8z"/>
-                    <path d="M86 110V74h22v36H86zm5-26v6h4v-6h-4zm8 0v6h4v-6h-4zm-8 12v14h12V96a6 6 0 00-12 0z"/>
-                    <path d="M112 110V62l14-10 14 10v48h-28zm14-38a6 6 0 100 12 6 6 0 000-12zm-8 22v16h16V94a8 8 0 00-16 0z"/>
-                    <path d="M144 110V42l9-18 9 18v68h-18zm6-54v8h6v-8h-6zm0 16v8h6v-8h-6zm0 16v22h6V88h-6z"/>
-                    <path d="M166 110V68h26v42h-26zm6-30v6h5v-6h-5zm9 0v6h5v-6h-5zm-9 14v16h14V94a7 7 0 00-14 0z"/>
-                    <path d="M196 110V56l12-8 12 8v54h-24zm8-40v7h8v-7h-8zm-2 18v18h12V92a6 6 0 00-12 0z"/>
-                    <path d="M224 110V78h20v32h-20zm5-22v6h10v-6h-10z"/>
-                    <path d="M248 110V88l9-5 9 5v22h-18z"/>
-                    <path d="M126 46c-8 0-14 4-14 4h28s-6-4-14-4zm78-2c-7 0-12 4-12 4h24s-5-4-12-4z"/>
-                </svg>
+    <!-- Subtle Breathing Marble Shimmer -->
+    <div class="marble-shimmer" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         HEADER BAR: Brand (Left/Center) + Live Daylight Clock (Right)
+         ========================================================= -->
+    <header class="relative z-10 shrink-0 px-6 lg:px-9 py-2.5 xl:py-3 flex items-center justify-between border-b border-ravelloGold/35 bg-emeraldDeep/80 backdrop-blur-md">
+        <!-- Left: Logo Icon & Brand Name -->
+        <div class="flex items-center space-x-3.5 shrink-0">
+            <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-emeraldRich border border-ravelloGold/55 flex items-center justify-center shadow-[0_0_16px_rgba(201,158,76,0.2)]">
+                <i class="fa-solid fa-mug-hot text-ravelloGoldLight text-base xl:text-lg"></i>
             </div>
             <div>
-                <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] text-ravelloGold leading-none">
+                <h1 class="font-display text-2xl xl:text-[28px] font-bold tracking-[0.2em] text-ravelloGoldLight leading-none">
                     RAVELLO CAFE
                 </h1>
-                <p class="text-[10px] sm:text-xs tracking-[0.35em] text-ravelloGoldLight/85 uppercase mt-1">
-                    Gemlik • Dijital Menü
+                <p class="text-[10px] xl:text-[11px] tracking-[0.34em] text-ravelloGold/90 uppercase mt-1">
+                    GEMLİK • DİJİTAL MENÜ
                 </p>
             </div>
         </div>
 
-        <!-- Center: Active Slide Title & Dots -->
-        <div class="hidden md:flex flex-col items-center">
-            <span id="slide-indicator-label" class="font-serif italic text-xl lg:text-3xl text-warmCream tracking-wide">
-                Sıcak Kahveler & Türk Kahvesi
+        <!-- Center: Elegant Subtitle -->
+        <div class="hidden md:flex items-center space-x-3 text-warmMuted/90">
+            <span class="w-10 xl:w-16 h-px bg-gradient-to-r from-transparent to-ravelloGold/55"></span>
+            <span class="font-serif italic text-base xl:text-lg tracking-[0.12em] text-ravelloGoldLight/90">
+                Her Gün 12:00 – 02:00 • Taze Çekirdek & El Yapımı Lezzetler
             </span>
-            <div class="flex items-center space-x-2 mt-1.5" id="header-dots">
-                <!-- Populated by JS -->
-            </div>
+            <span class="w-10 xl:w-16 h-px bg-gradient-to-l from-transparent to-ravelloGold/55"></span>
         </div>
 
-        <!-- Right: Live Clock -->
-        <div class="text-right">
-            <div id="live-clock" class="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-ravelloGoldLight tracking-wider leading-none">
+        <!-- Right: Live Clock (HH:MM) & Turkish Date -->
+        <div class="text-right shrink-0">
+            <div id="live-clock" class="font-display text-2xl xl:text-[28px] font-semibold text-ravelloGoldLight tracking-wider leading-none drop-shadow-[0_0_10px_rgba(230,200,125,0.28)]">
                 00:00
             </div>
-            <div id="live-date" class="text-[10px] sm:text-[11px] lg:text-xs text-warmBeige/70 tracking-[0.15em] uppercase mt-1">
+            <div id="live-date" class="text-[10px] xl:text-[11px] text-warmCream/80 tracking-[0.14em] uppercase mt-1">
                 Yükleniyor...
             </div>
         </div>
-
-        <!-- Gold Progress Bar -->
-        <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-ravelloGold/15 overflow-hidden">
-            <div id="progress-bar" class="h-full bg-gradient-to-r from-ravelloGoldMuted via-ravelloGold to-ravelloGoldLight w-0"></div>
-        </div>
     </header>
 
-    <!-- MAIN SLIDE STAGE -->
-    <main class="relative flex-1 w-full overflow-hidden">
+    <!-- =========================================================
+         MAIN: 3-COLUMN GRID (STRICTLY FITS INSIDE 100vh)
+         ========================================================= -->
+    <main class="relative z-10 flex-1 min-h-0 w-full px-5 lg:px-7 py-3 xl:py-3.5 grid grid-cols-1 lg:grid-cols-3 gap-4 xl:gap-5 overflow-hidden">
 
-        <!-- =========================================================
-             SLIDE 1: SICAK KAHVELER & TÜRK KAHVESİ
-             ========================================================= -->
-        <section class="tv-slide active h-full w-full flex flex-col lg:flex-row items-stretch gap-5 lg:gap-7 px-6 lg:px-12 py-5" data-title="Sıcak Kahveler & Türk Kahvesi">
-            <!-- Left: Sıcak Kahveler -->
-            <div class="glass-panel rounded-3xl p-5 lg:p-8 flex-[1.55] flex flex-col justify-between overflow-hidden">
-                <div class="flex flex-col min-h-0">
-                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-ravelloGold/30 shrink-0">
-                        <div class="flex items-center space-x-3">
-                            <i class="fa-solid fa-mug-hot text-ravelloGold text-2xl"></i>
-                            <h2 class="font-serif text-3xl lg:text-4xl font-semibold text-ravelloGold tracking-wide">Sıcak Kahveler</h2>
-                        </div>
-                        <span class="text-xs uppercase tracking-[0.25em] text-ravelloGoldLight/75 font-medium">Espresso Bazlı</span>
-                    </div>
-
-                    <div id="hot-coffee-list" class="grid grid-cols-1 xl:grid-cols-2 gap-x-10 gap-y-3 mt-2 overflow-y-auto admin-scroll pr-1">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-
-                <div class="pt-3 mt-3 border-t border-ravelloGold/20 flex items-center justify-between text-xs lg:text-sm text-warmBeige/75 shrink-0">
-                    <span><i class="fa-solid fa-seedling text-ravelloGold mr-2"></i>Taze kavrulmuş nitelikli çekirdeklerden hazırlanır.</span>
-                    <span class="text-ravelloGoldLight font-semibold">Ekstra Shot +30 ₺</span>
-                </div>
-            </div>
-
-            <!-- Right: Türk Kahvesi & New Additions Highlight -->
-            <div class="flex-1 flex flex-col gap-5 min-h-0">
-                <div class="glass-panel rounded-3xl p-5 lg:p-8 flex-1 flex flex-col justify-between overflow-hidden">
-                    <div class="flex flex-col min-h-0">
-                        <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-ravelloGold/30 shrink-0">
-                            <i class="fa-solid fa-fire-flame-curved text-ravelloGold text-2xl"></i>
-                            <h2 class="font-serif text-3xl lg:text-4xl font-semibold text-ravelloGold tracking-wide">Türk Kahvesi</h2>
-                        </div>
-                        <div id="turkish-coffee-list" class="space-y-4 mt-2 overflow-y-auto admin-scroll pr-1">
-                            <!-- Populated by JS -->
-                        </div>
-                    </div>
-                    <p class="font-serif italic text-lg lg:text-xl text-ravelloGoldLight/85 text-center pt-3 border-t border-ravelloGold/20 shrink-0">
-                        “Bir fincan kahvenin kırk yıl hatırı vardır.”
-                    </p>
-                </div>
-
-                <!-- Highlight Card -->
-                <div class="waffle-highlight rounded-3xl p-5 flex items-center justify-between shrink-0">
-                    <div>
-                        <span class="text-[10px] lg:text-[11px] uppercase tracking-[0.28em] text-ravelloGoldLight font-bold">Yeni Lezzetlerimiz</span>
-                        <h3 class="font-serif text-2xl lg:text-3xl font-semibold text-warmCream mt-0.5">Mocha & White Mocha</h3>
-                        <p class="text-xs lg:text-sm text-warmBeige/80 mt-0.5">Çikolata sosu, kadifemsi süt ve espresso uyumu</p>
-                    </div>
-                    <div class="text-right shrink-0 ml-4">
-                        <span class="font-serif text-3xl lg:text-4xl font-bold text-ravelloGoldLight">170 ₺</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SLIDE 2: SOĞUK KAHVELER, SICAK İÇECEKLER & MEŞRUBATLAR
-             ========================================================= -->
-        <section class="tv-slide h-full w-full flex flex-col lg:flex-row items-stretch gap-5 lg:gap-7 px-6 lg:px-12 py-5" data-title="Soğuk Kahveler, Sıcak İçecekler & Meşrubatlar">
-            <!-- Left: Soğuk Kahveler -->
-            <div class="glass-panel rounded-3xl p-5 lg:p-7 flex-[1.1] flex flex-col justify-between overflow-hidden">
-                <div class="flex flex-col min-h-0">
-                    <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-ravelloGold/30 shrink-0">
-                        <div class="flex items-center space-x-3">
-                            <i class="fa-solid fa-snowflake text-ravelloGold text-2xl"></i>
-                            <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-ravelloGold tracking-wide">Soğuk Kahveler</h2>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-ravelloGoldLight/75 font-medium">Buzlu Seçki</span>
-                    </div>
-                    <div id="cold-coffee-list" class="space-y-3 mt-2 overflow-y-auto admin-scroll pr-1">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-                <div class="pt-3 mt-2 border-t border-ravelloGold/20 text-xs lg:text-sm text-warmBeige/75 flex items-center justify-between shrink-0">
-                    <span><i class="fa-solid fa-droplet text-ravelloGold mr-2"></i>Bitkisel / Laktozsuz Süt</span>
-                    <span class="text-ravelloGoldLight font-semibold">+35 ₺</span>
-                </div>
-            </div>
-
-            <!-- Right: Sıcak İçecekler & Meşrubatlar -->
-            <div class="flex-1 flex flex-col gap-5 min-h-0">
-                <!-- Sıcak İçecekler & Çaylar -->
-                <div class="glass-panel rounded-3xl p-5 lg:p-6 flex-[1.25] flex flex-col overflow-hidden">
-                    <div class="flex items-center space-x-3 mb-3 pb-2 border-b border-ravelloGold/30 shrink-0">
-                        <i class="fa-solid fa-leaf text-ravelloGold text-xl"></i>
-                        <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-ravelloGold tracking-wide">Sıcak İçecekler & Çaylar</h2>
-                    </div>
-                    <div id="hot-drinks-list" class="space-y-2.5 overflow-y-auto admin-scroll pr-1">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-
-                <!-- Meşrubatlar -->
-                <div class="glass-panel rounded-3xl p-5 lg:p-6 flex-1 flex flex-col justify-between overflow-hidden">
-                    <div class="flex flex-col min-h-0">
-                        <div class="flex items-center space-x-3 mb-2.5 pb-2 border-b border-ravelloGold/30 shrink-0">
-                            <i class="fa-solid fa-glass-water text-ravelloGold text-xl"></i>
-                            <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-ravelloGold tracking-wide">Meşrubatlar</h2>
-                        </div>
-                        <div id="soft-drinks-list" class="space-y-2.5 overflow-y-auto admin-scroll pr-1">
-                            <!-- Populated by JS -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SLIDE 3: İMZA WAFFLE & TATLILAR
-             ========================================================= -->
-        <section class="tv-slide h-full w-full flex flex-col gap-5 px-6 lg:px-12 py-5" data-title="İmza Waffle & Tatlılar">
-            <!-- Top: İmza Waffle Seçkimiz -->
-            <div class="waffle-highlight rounded-3xl px-6 py-4 shrink-0">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center space-x-3">
-                        <i class="fa-solid fa-crown text-ravelloGold text-xl"></i>
-                        <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-ravelloGoldLight tracking-wide">
-                            İmza Waffle Seçkimiz
+        <!-- COLUMN 1 (LEFT): SOĞUK KAHVELER & SOĞUK İÇECEKLER -->
+        <section class="menu-panel rounded-2xl p-4 xl:p-5 flex flex-col justify-between min-h-0 overflow-hidden">
+            <div class="flex flex-col min-h-0 flex-1">
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-ravelloGold/30 shrink-0">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <i class="fa-solid fa-snowflake text-ravelloGoldLight text-base xl:text-lg shrink-0"></i>
+                        <h2 class="font-display text-base xl:text-[18px] font-semibold text-ravelloGoldLight tracking-[0.09em] truncate">
+                            Soğuk Kahveler & Soğuk İçecekler
                         </h2>
-                        <span class="px-3 py-0.5 rounded-full bg-ravelloGold text-emeraldDeep text-[10px] font-bold uppercase tracking-[0.2em]">
-                            Tavsiyemiz
-                        </span>
                     </div>
-                    <span class="text-xs text-warmBeige/80 hidden lg:inline">Gerçek Belçika çikolatası ve taze mevsim meyveleriyle</span>
                 </div>
-                <div id="waffle-list" class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+                <div id="col-left-list" class="flex-1 flex flex-col justify-between gap-1.5 xl:gap-2 overflow-hidden">
                     <!-- Populated by JS -->
                 </div>
             </div>
+            <div class="pt-2 mt-2 border-t border-ravelloGold/20 text-[10px] xl:text-[11px] text-warmMuted/85 flex items-center justify-between shrink-0">
+                <span><i class="fa-solid fa-cubes text-ravelloGold mr-1.5"></i>Buz gibi taze hazırlanır</span>
+                <span class="text-ravelloGoldLight font-semibold whitespace-nowrap">@ravellocafetr</span>
+            </div>
+        </section>
 
-            <!-- Bottom: Tatlılar -->
-            <div class="glass-panel rounded-3xl p-5 lg:p-7 flex-1 flex flex-col justify-between overflow-hidden min-h-0">
-                <div class="flex flex-col min-h-0 flex-1">
-                    <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-ravelloGold/30 shrink-0">
-                        <div class="flex items-center space-x-3">
-                            <i class="fa-solid fa-cake-candles text-ravelloGold text-2xl"></i>
-                            <h2 class="font-serif text-2xl lg:text-3xl font-semibold text-ravelloGold tracking-wide">Tatlılar & Mono</h2>
-                        </div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-warmBeige/75">Günlük Taze</span>
+        <!-- COLUMN 2 (CENTER): KLASİK KAHVELER -->
+        <section class="menu-panel-center rounded-2xl p-4 xl:p-5 flex flex-col justify-between min-h-0 overflow-hidden">
+            <div class="flex flex-col min-h-0 flex-1">
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-ravelloGold/45 shrink-0">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <i class="fa-solid fa-crown text-ravelloGoldLight text-base xl:text-lg shrink-0"></i>
+                        <h2 class="font-display text-base xl:text-[19px] font-bold text-ravelloGoldLight tracking-[0.12em] truncate">
+                            Klasik Kahveler
+                        </h2>
                     </div>
-                    <div id="dessert-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 content-start overflow-y-auto admin-scroll pr-1">
-                        <!-- Populated by JS -->
+                    <span class="px-2.5 py-0.5 rounded-full bg-ravelloGold text-emeraldDeep text-[9px] font-bold uppercase tracking-widest shrink-0">
+                        İmza
+                    </span>
+                </div>
+                <div id="col-center-list" class="flex-1 flex flex-col justify-between gap-1.5 xl:gap-2 overflow-hidden">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            <div class="pt-2 mt-2 border-t border-ravelloGold/25 text-[10px] xl:text-[11px] text-warmMuted/90 flex items-center justify-between shrink-0">
+                <span><i class="fa-solid fa-seedling text-ravelloGold mr-1.5"></i>Özel kavrum çekirdek</span>
+                <span class="text-ravelloGoldLight font-semibold whitespace-nowrap">Ekstra Shot +30 ₺</span>
+            </div>
+        </section>
+
+        <!-- COLUMN 3 (RIGHT): WAFFLE, TATLILAR, SICAKLAR & QR KOD -->
+        <section class="menu-panel rounded-2xl p-3.5 xl:p-4 flex flex-col justify-between gap-2 min-h-0 overflow-hidden">
+            <!-- Subsections container populated by JS -->
+            <div id="col-right-list" class="flex-1 flex flex-col justify-between gap-2 min-h-0 overflow-hidden">
+                <!-- 1) İmza Waffle Seçkimiz -->
+                <!-- 2) Tatlılar & Mono -->
+                <!-- 3) Sıcak İçecekler & Ekstralar -->
+            </div>
+
+            <!-- 4) Mini QR Code Loyalty Corner Card -->
+            <div class="shrink-0 rounded-xl bg-emeraldDeep/85 border border-ravelloGold/55 px-3 py-2 flex items-center gap-3 shadow-[0_0_16px_rgba(201,158,76,0.14)]">
+                <div class="w-14 h-14 xl:w-16 xl:h-16 rounded-lg bg-white p-1 border border-ravelloGold shrink-0 flex items-center justify-center overflow-hidden">
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=https://ravellocafetr.com"
+                        alt="ravellocafetr.com QR Kodu"
+                        class="w-full h-full object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="hidden w-full h-full items-center justify-center text-emeraldDeep text-xs font-bold">
+                        QR
                     </div>
                 </div>
-                <div class="pt-3 mt-2 border-t border-ravelloGold/20 flex items-center justify-between text-xs lg:text-sm text-warmBeige/75 shrink-0">
-                    <span><i class="fa-solid fa-gift text-ravelloGold mr-2"></i>Ravello Sadakat Kartı: 7 kahveye 1 kahve hediye!</span>
-                    <span class="font-serif italic text-base lg:text-lg text-ravelloGoldLight">Afiyet olsun • @ravellocafetr</span>
+                <div class="min-w-0 flex-1">
+                    <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ravelloGold text-emeraldDeep text-[9px] font-bold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-gift text-[8px]"></i>
+                        <span>7 Kahvede 1 Kahve Hediye • Sadakat Kartı</span>
+                    </div>
+                    <p class="font-display text-xs xl:text-[13px] font-semibold text-ravelloGoldLight tracking-wide truncate">
+                        Menüyü Telefonunda Aç • ravellocafetr.com
+                    </p>
+                    <p class="text-[10px] text-warmMuted/85 truncate">
+                        Kameranı okut, tüm lezzetleri cebinden incele
+                    </p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- FOOTER & BOTTOM CONTROLS -->
-    <footer class="relative z-20 px-6 lg:px-12 py-3 bg-emeraldDeep/85 border-t border-ravelloGold/25 flex items-center justify-between shrink-0 gap-3">
-        <!-- Extra Notes -->
-        <div class="text-[11px] sm:text-xs lg:text-sm text-warmBeige/85 font-medium tracking-wide truncate pr-2">
-            Ekstra Shot / Şurup <span class="text-ravelloGoldLight font-semibold">+30 ₺</span>
-            <span class="mx-2 text-ravelloGold/60">•</span>
-            Bitkisel / Laktozsuz Süt <span class="text-ravelloGoldLight font-semibold">+35 ₺</span>
-            <span class="mx-2 text-ravelloGold/60 hidden sm:inline">•</span>
-            <span class="text-ravelloGoldLight hidden sm:inline">@ravellocafetr</span>
-            <span class="mx-2 text-ravelloGold/60 hidden md:inline">•</span>
-            <span class="hidden md:inline">Her Gün 12:00 – 02:00</span>
-        </div>
-
-        <!-- Controls: Prev, Play/Pause, Next, Fullscreen, Edit Menu -->
-        <div class="flex items-center space-x-2 shrink-0">
-            <button type="button" onclick="prevSlide()" title="Önceki Slayt" aria-label="Önceki Slayt" class="w-9 h-9 rounded-full bg-emeraldRich border border-ravelloGold/40 text-ravelloGold hover:bg-ravelloGold hover:text-emeraldDeep transition-colors flex items-center justify-center">
-                <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <button type="button" id="pause-btn" onclick="togglePause()" title="Duraklat / Devam Et" aria-label="Duraklat veya Devam Et" class="w-9 h-9 rounded-full bg-emeraldRich border border-ravelloGold/40 text-ravelloGold hover:bg-ravelloGold hover:text-emeraldDeep transition-colors flex items-center justify-center">
-                <i id="pause-icon" class="fa-solid fa-pause text-xs"></i>
-            </button>
-            <button type="button" onclick="nextSlide()" title="Sonraki Slayt" aria-label="Sonraki Slayt" class="w-9 h-9 rounded-full bg-emeraldRich border border-ravelloGold/40 text-ravelloGold hover:bg-ravelloGold hover:text-emeraldDeep transition-colors flex items-center justify-center">
-                <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
-            <div class="w-[1px] h-6 bg-ravelloGold/25 mx-1"></div>
-            <button type="button" onclick="openAdminModal()" title="Menüyü Düzenle" aria-label="Menüyü Düzenle" class="px-3 h-9 rounded-full bg-emeraldRich/90 border border-ravelloGold/35 text-warmBeige/85 hover:text-ravelloGold hover:border-ravelloGold text-xs font-medium transition-colors flex items-center space-x-1.5 opacity-80 hover:opacity-100">
-                <i class="fa-solid fa-gear text-xs"></i>
-                <span class="hidden sm:inline">Menüyü Düzenle</span>
-            </button>
-            <button type="button" onclick="toggleFullscreen()" title="Tam Ekran" aria-label="Tam Ekran" class="px-3.5 h-9 rounded-full bg-ravelloGold text-emeraldDeep hover:bg-ravelloGoldLight font-bold text-xs uppercase tracking-wider transition-colors flex items-center space-x-1.5">
-                <i id="fullscreen-icon" class="fa-solid fa-expand"></i>
-                <span class="hidden sm:inline">Tam Ekran</span>
-            </button>
+    <!-- =========================================================
+         BOTTOM SLEEK MARQUEE TICKER BAR
+         ========================================================= -->
+    <footer class="relative z-10 shrink-0 w-full h-8 xl:h-9 bg-emeraldDeep/95 border-t border-ravelloGold/40 flex items-center overflow-hidden">
+        <div class="marquee-track text-xs xl:text-[13px] font-medium tracking-[0.08em] text-ravelloGoldLight/95 whitespace-nowrap">
+            <span class="px-8">Taze hazırlanan Kova, Pankek ve Klasik Waffle  •  7 Kahvede 1 Kahve Hediye  •  @ravellocafetr  •  Her Gün 12:00 – 02:00  •  İstiklal Caddesi No: 74-C, Gemlik  •  Afiyet Olsun</span>
+            <span class="px-8">Taze hazırlanan Kova, Pankek ve Klasik Waffle  •  7 Kahvede 1 Kahve Hediye  •  @ravellocafetr  •  Her Gün 12:00 – 02:00  •  İstiklal Caddesi No: 74-C, Gemlik  •  Afiyet Olsun</span>
         </div>
     </footer>
 
     <!-- =========================================================
-         ADMIN / EDIT MODAL ('Menüyü Düzenle')
+         AUTO-HIDING FLOATING MANAGEMENT BAR (BOTTOM-RIGHT)
          ========================================================= -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-6">
-        <div class="w-full max-w-5xl max-h-[90vh] bg-emeraldDeep border border-ravelloGold/50 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-warmCream">
+    <div id="floating-controls" class="fixed bottom-11 right-5 z-30 flex items-center space-x-2 px-3 py-2 rounded-full bg-emeraldDeep/95 border border-ravelloGold/50 shadow-2xl backdrop-blur-md">
+        <button type="button" onclick="openAdminModal()" class="px-3.5 py-2 rounded-full bg-emeraldRich border border-ravelloGold/45 text-warmCream hover:bg-ravelloGold hover:text-emeraldDeep text-xs font-semibold transition-colors flex items-center space-x-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-pen-to-square text-xs"></i>
+            <span>Menüyü Düzenle</span>
+        </button>
+        <button type="button" onclick="toggleFullscreen()" class="px-3.5 py-2 rounded-full bg-ravelloGold text-emeraldDeep hover:bg-ravelloGoldLight text-xs font-bold uppercase tracking-wider transition-colors flex items-center space-x-1.5 whitespace-nowrap">
+            <i id="fullscreen-icon" class="fa-solid fa-expand"></i>
+            <span>Tam Ekran</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         ADMIN MODAL ("Menüyü Düzenle")
+         ========================================================= -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6">
+        <div class="w-full max-w-4xl max-h-[90vh] bg-emeraldDeep border border-ravelloGold/55 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-warmCream">
             <!-- Modal Header -->
-            <div class="px-6 py-4 bg-emeraldRich/90 border-b border-ravelloGold/30 flex items-center justify-between shrink-0">
+            <div class="px-6 py-4 bg-emeraldRich/95 border-b border-ravelloGold/30 flex items-center justify-between shrink-0 gap-3">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-full bg-ravelloGold/15 border border-ravelloGold/50 flex items-center justify-center text-ravelloGold">
-                        <i class="fa-solid fa-pen-to-square"></i>
+                    <div class="w-10 h-10 rounded-full bg-ravelloGold/15 border border-ravelloGold/50 flex items-center justify-center text-ravelloGoldLight">
+                        <i class="fa-solid fa-sliders"></i>
                     </div>
                     <div>
-                        <h2 class="font-display text-lg sm:text-xl font-semibold text-ravelloGold tracking-wider">Menü Yönetimi</h2>
-                        <p class="text-[11px] text-warmBeige/70">Değişiklikler anında TV ekranına yansır ve tarayıcı hafızasına kaydedilir.</p>
+                        <h2 class="font-display text-lg font-semibold text-ravelloGoldLight tracking-wider">Menü Yönetimi</h2>
+                        <p class="text-[11px] text-warmMuted/80">Değişiklikler anında TV ekranına yansır ve tarayıcı hafızasına kaydedilir.</p>
                     </div>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button type="button" onclick="resetMenuToDefault()" class="px-3.5 py-2 rounded-full bg-red-950/70 border border-red-400/40 text-red-200 hover:bg-red-900 text-xs font-semibold transition-colors flex items-center space-x-1.5">
+                    <button type="button" onclick="resetMenuToDefault()" class="px-3 py-2 rounded-full bg-red-950/75 border border-red-400/40 text-red-200 hover:bg-red-900 text-xs font-semibold transition-colors flex items-center space-x-1.5">
                         <i class="fa-solid fa-rotate-left text-[11px]"></i>
                         <span>Varsayılana Dön</span>
                     </button>
-                    <button type="button" onclick="closeAdminModal()" aria-label="Kapat" class="w-9 h-9 rounded-full bg-emeraldDeep border border-ravelloGold/40 text-ravelloGold hover:bg-ravelloGold hover:text-emeraldDeep transition-colors flex items-center justify-center">
+                    <button type="button" onclick="closeAdminModal()" aria-label="Kapat" class="w-9 h-9 rounded-full bg-emeraldDeep border border-ravelloGold/40 text-ravelloGoldLight hover:bg-ravelloGold hover:text-emeraldDeep transition-colors flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Modal Body -->
-            <div class="flex-1 overflow-y-auto admin-scroll p-6 space-y-6">
+            <div class="flex-1 overflow-y-auto admin-scroll p-5 sm:p-6 space-y-5">
                 <!-- Add New Product Form -->
-                <div class="rounded-2xl bg-emeraldRich/60 border border-ravelloGold/30 p-5">
-                    <h3 class="font-serif text-xl font-semibold text-ravelloGoldLight mb-3 flex items-center space-x-2">
+                <div class="rounded-2xl bg-emeraldRich/65 border border-ravelloGold/30 p-4 sm:p-5">
+                    <h3 class="font-display text-sm font-semibold text-ravelloGoldLight tracking-wider uppercase mb-3 flex items-center space-x-2">
                         <i class="fa-solid fa-plus-circle text-ravelloGold"></i>
                         <span>Yeni Ürün Ekle</span>
                     </h3>
-                    <form id="add-product-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <form id="add-product-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                         <div class="sm:col-span-3">
-                            <label for="new-category" class="block text-[10px] uppercase tracking-wider text-warmBeige/75 mb-1">Kategori</label>
-                            <select id="new-category" class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
-                                <option value="hotCoffees">Sıcak Kahveler</option>
-                                <option value="turkishCoffees">Türk Kahvesi</option>
-                                <option value="coldCoffees">Soğuk Kahveler</option>
-                                <option value="hotDrinks">Sıcak İçecekler & Çaylar</option>
-                                <option value="softDrinks">Meşrubatlar</option>
-                                <option value="waffles">Waffle</option>
-                                <option value="desserts">Tatlılar & Mono</option>
+                            <label for="new-category" class="block text-[10px] uppercase tracking-wider text-warmMuted/80 mb-1">Sütun / Kategori</label>
+                            <select id="new-category" class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
+                                <option value="left">Sol: Soğuklar</option>
+                                <option value="center">Orta: Klasik Kahveler</option>
+                                <option value="rightWaffle">Sağ: İmza Waffle</option>
+                                <option value="rightDessert">Sağ: Tatlılar & Mono</option>
+                                <option value="rightHot">Sağ: Sıcak İçecekler & Ekstralar</option>
                             </select>
                         </div>
                         <div class="sm:col-span-3">
-                            <label for="new-name" class="block text-[10px] uppercase tracking-wider text-warmBeige/75 mb-1">Ürün Adı</label>
-                            <input type="text" id="new-name" required placeholder="Örn: Cortado" class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
+                            <label for="new-name" class="block text-[10px] uppercase tracking-wider text-warmMuted/80 mb-1">Ürün Adı</label>
+                            <input type="text" id="new-name" required placeholder="Örn: Chai Tea Latte" class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
                         </div>
                         <div class="sm:col-span-2">
-                            <label for="new-price" class="block text-[10px] uppercase tracking-wider text-warmBeige/75 mb-1">Fiyat</label>
-                            <input type="text" id="new-price" required placeholder="Örn: 140 ₺" class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
+                            <label for="new-price" class="block text-[10px] uppercase tracking-wider text-warmMuted/80 mb-1">Fiyat</label>
+                            <input type="text" id="new-price" required placeholder="Örn: 145 ₺" class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
                         </div>
                         <div class="sm:col-span-3">
-                            <label for="new-desc" class="block text-[10px] uppercase tracking-wider text-warmBeige/75 mb-1">Açıklama (Opsiyonel)</label>
-                            <input type="text" id="new-desc" placeholder="Kısa açıklama..." class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
+                            <label for="new-desc" class="block text-[10px] uppercase tracking-wider text-warmMuted/80 mb-1">Açıklama (Opsiyonel)</label>
+                            <input type="text" id="new-desc" placeholder="Kısa not..." class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/35 text-warmCream text-xs focus:border-ravelloGold focus:outline-none">
                         </div>
                         <div class="sm:col-span-1">
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-ravelloGold text-emeraldDeep hover:bg-ravelloGoldLight font-bold text-xs transition-colors">
+                            <button type="submit" class="w-full py-2 rounded-xl bg-ravelloGold text-emeraldDeep hover:bg-ravelloGoldLight font-bold text-xs transition-colors">
                                 Ekle
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Category Filter Tabs for Editing -->
-                <div class="space-y-4">
-                    <div class="flex flex-wrap items-center gap-2 border-b border-ravelloGold/20 pb-3" id="admin-category-tabs">
-                        <!-- Populated by JS -->
-                    </div>
-                    <div id="admin-items-list" class="space-y-2.5">
-                        <!-- Populated by JS -->
-                    </div>
+                <!-- Column Tabs -->
+                <div class="flex flex-wrap items-center gap-2 border-b border-ravelloGold/20 pb-3" id="admin-column-tabs">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Items List -->
+                <div id="admin-items-list" class="space-y-2.5">
+                    <!-- Populated by JS -->
                 </div>
             </div>
 
-            <!-- Inline Toast Feedback inside Modal -->
+            <!-- Inline Toast Feedback -->
             <div id="admin-toast" class="hidden px-6 py-2.5 bg-ravelloGold text-emeraldDeep text-xs font-bold text-center tracking-wide shrink-0">
                 Kaydedildi!
             </div>
@@ -465,80 +412,67 @@
 
     <script>
         // =========================================================
-        // 1) DEFAULT MENU DATA & LOCALSTORAGE KEY
+        // 1) DEFAULT MENU DATA & LOCALSTORAGE (ravello_tv_menu_3col_v4)
         // =========================================================
-        const STORAGE_KEY = 'ravello_tv_menu_v2';
-
-        const CATEGORY_LABELS = {
-            hotCoffees: 'Sıcak Kahveler',
-            turkishCoffees: 'Türk Kahvesi',
-            coldCoffees: 'Soğuk Kahveler',
-            hotDrinks: 'Sıcak İçecekler & Çaylar',
-            softDrinks: 'Meşrubatlar',
-            waffles: 'Waffle',
-            desserts: 'Tatlılar & Mono'
-        };
+        const STORAGE_KEY = 'ravello_tv_menu_3col_v4';
 
         const DEFAULT_MENU_DATA = {
-            hotCoffees: [
-                { id: 'hc-1', name: 'Espresso', price: '100 ₺', desc: '' },
-                { id: 'hc-2', name: 'Double Espresso', price: '120 ₺', desc: '' },
-                { id: 'hc-3', name: 'Americano', price: '130 ₺', desc: '' },
-                { id: 'hc-4', name: 'Latte', price: '150 ₺', desc: '' },
-                { id: 'hc-5', name: 'Cappuccino', price: '150 ₺', desc: '' },
-                { id: 'hc-6', name: 'Flat White', price: '150 ₺', desc: '' },
-                { id: 'hc-7', name: 'Macchiato', price: '120 ₺', desc: '' },
-                { id: 'hc-8', name: 'Caramel Latte', price: '170 ₺', desc: '' },
-                { id: 'hc-9', name: 'Mocha', price: '170 ₺', desc: '', isNew: true },
-                { id: 'hc-10', name: 'White Mocha', price: '170 ₺', desc: '', isNew: true }
+            left: [
+                { id: 'l-1', name: 'Iced Americano', price: '140 ₺', desc: '' },
+                { id: 'l-2', name: 'Iced Latte', price: '155 ₺', desc: '' },
+                { id: 'l-3', name: 'Iced Mocha', price: '180 ₺', desc: '' },
+                { id: 'l-4', name: 'Iced White Mocha', price: '180 ₺', desc: '' },
+                { id: 'l-5', name: 'Frozen Çilek', price: '165 ₺', desc: '' },
+                { id: 'l-6', name: 'Frozen Mango', price: '165 ₺', desc: '' },
+                { id: 'l-7', name: 'Cool Lime', price: '155 ₺', desc: '' },
+                { id: 'l-8', name: 'Berry Hibiscus', price: '155 ₺', desc: '' },
+                { id: 'l-9', name: 'Limonata', price: '130 ₺', desc: 'Ev yapımı taze' },
+                { id: 'l-10', name: 'Milkshake Çeşitleri', price: '175 ₺', desc: 'Çikolata / Çilek / Vanilya' }
             ],
-            turkishCoffees: [
-                { id: 'tc-1', name: 'Türk Kahvesi', price: '100 ₺', desc: '' },
-                { id: 'tc-2', name: 'Double Türk Kahvesi', price: '130 ₺', desc: '' },
-                { id: 'tc-3', name: 'Sütlü Türk Kahvesi', price: '110 ₺', desc: '' }
+            center: [
+                { id: 'c-1', name: 'Espresso', price: '100 ₺', desc: '' },
+                { id: 'c-2', name: 'Double Espresso', price: '120 ₺', desc: '' },
+                { id: 'c-3', name: 'Americano', price: '125 ₺', desc: '' },
+                { id: 'c-4', name: 'Latte', price: '145 ₺', desc: '' },
+                { id: 'c-5', name: 'Cappuccino', price: '145 ₺', desc: '' },
+                { id: 'c-6', name: 'Flat White', price: '150 ₺', desc: '' },
+                { id: 'c-7', name: 'Cortado', price: '135 ₺', desc: '' },
+                { id: 'c-8', name: 'Türk Kahvesi', price: '95 ₺', desc: '' },
+                { id: 'c-9', name: 'Mocha', price: '170 ₺', desc: '', signature: true, badge: 'ŞEFİN SEÇİMİ' },
+                { id: 'c-10', name: 'White Mocha', price: '170 ₺', desc: '', signature: true, badge: 'İMZA LEZZET' }
             ],
-            coldCoffees: [
-                { id: 'cc-1', name: 'Iced Americano', price: '140 ₺', desc: '' },
-                { id: 'cc-2', name: 'Iced Latte', price: '160 ₺', desc: '' },
-                { id: 'cc-3', name: 'Ice Flat White', price: '160 ₺', desc: '' },
-                { id: 'cc-4', name: 'Iced Caramel Latte', price: '180 ₺', desc: '' },
-                { id: 'cc-5', name: 'Iced Mocha', price: '180 ₺', desc: '' },
-                { id: 'cc-6', name: 'Iced White Mocha', price: '180 ₺', desc: '' },
-                { id: 'cc-7', name: 'Iced Filtre Kahve', price: '130 ₺', desc: '' },
-                { id: 'cc-8', name: 'Iced Cold Brew', price: '170 ₺', desc: '' }
+            rightWaffle: [
+                { id: 'rw-1', name: 'Kova Waffle', price: '220 ₺', desc: '', signature: true, badge: 'EN ÇOK TERCİH EDİLEN' },
+                { id: 'rw-2', name: 'Pankek Waffle', price: '220 ₺', desc: '' },
+                { id: 'rw-3', name: 'Klasik Waffle', price: '220 ₺', desc: '' }
             ],
-            hotDrinks: [
-                { id: 'hd-1', name: 'Demleme Çay', price: '40 ₺', desc: '' },
-                { id: 'hd-2', name: 'Fincan Çay', price: '60 ₺', desc: '' },
-                { id: 'hd-3', name: 'Bitki Çayları', price: '130 ₺', desc: '' },
-                { id: 'hd-4', name: 'Sıcak Çikolata', price: '170 ₺', desc: '' },
-                { id: 'hd-5', name: 'Sıcak Beyaz Çikolata', price: '170 ₺', desc: '' },
-                { id: 'hd-6', name: 'Salep', price: '160 ₺', desc: '' }
+            rightDessert: [
+                { id: 'rd-1', name: 'Limonlu Cheesecake', price: '230 ₺', desc: '' },
+                { id: 'rd-2', name: 'Frambuaz Cheesecake', price: '230 ₺', desc: '' },
+                { id: 'rd-3', name: 'San Sebastian Cheesecake', price: '250 ₺', desc: '' },
+                { id: 'rd-4', name: 'Tiramisu', price: '230 ₺', desc: '' }
             ],
-            softDrinks: [
-                { id: 'sd-1', name: 'Su', price: '35 ₺', desc: '' },
-                { id: 'sd-2', name: 'Meşrubat (Kola, Fanta, Sprite, Ice Tea)', price: '80 ₺', desc: '' },
-                { id: 'sd-3', name: 'Sade Soda', price: '40 ₺', desc: '' },
-                { id: 'sd-4', name: 'Meyveli Soda', price: '50 ₺', desc: '' }
-            ],
-            waffles: [
-                { id: 'wf-1', name: 'Kova Waffle', price: '220 ₺', desc: 'Kıtır mini waffle, mevsim meyveleri & Belçika çikolatası' },
-                { id: 'wf-2', name: 'Pankek Waffle', price: '220 ₺', desc: 'Mini pankekler, sütlü-beyaz çikolata & fındık kırıkları' },
-                { id: 'wf-3', name: 'Klasik Waffle', price: '220 ₺', desc: 'Çıtır waffle hamuru, muz, çilek & akışkan çikolata' }
-            ],
-            desserts: [
-                { id: 'ds-1', name: 'Limonlu Cheesecake', price: '250 ₺', desc: '' },
-                { id: 'ds-2', name: 'Frambuaz Cheesecake', price: '250 ₺', desc: '' },
-                { id: 'ds-3', name: 'Tiramisu Üçgen', price: '245 ₺', desc: '' },
-                { id: 'ds-4', name: 'Mozaik Pasta Piramit', price: '230 ₺', desc: '' },
-                { id: 'ds-5', name: 'Lotus Pasta', price: '310 ₺', desc: '' },
-                { id: 'ds-6', name: 'Profiterollü Mono', price: '295 ₺', desc: '' },
-                { id: 'ds-7', name: 'Red Velvet Mono', price: '285 ₺', desc: '' },
-                { id: 'ds-8', name: 'Bella Vista Mono', price: '295 ₺', desc: '' },
-                { id: 'ds-9', name: 'Snickers Yer Fıstık Mono', price: '310 ₺', desc: '' },
-                { id: 'ds-10', name: 'Sufle', price: '250 ₺', desc: '' },
-                { id: 'ds-11', name: 'Brownie', price: '270 ₺', desc: '' }
+            rightHot: [
+                { id: 'rh-1', name: 'Çay', price: '40 ₺', desc: '' },
+                { id: 'rh-2', name: 'Sıcak Çikolata', price: '140 ₺', desc: '' },
+                { id: 'rh-3', name: 'Salep', price: '140 ₺', desc: '' },
+                { id: 'rh-4', name: 'Ekstra Shot / Şurup', price: '+30 ₺', desc: '' },
+                { id: 'rh-5', name: 'Bitkisel / Laktozsuz Süt', price: '+35 ₺', desc: '' }
             ]
+        };
+
+        const COLUMN_TABS = [
+            { id: 'left', label: 'Sol Sütun (Soğuklar)', keys: ['left'] },
+            { id: 'center', label: 'Orta Sütun (Klasik Kahveler)', keys: ['center'] },
+            { id: 'right', label: 'Sağ Sütun (Waffle, Tatlı & Sıcaklar)', keys: ['rightWaffle', 'rightDessert', 'rightHot'] }
+        ];
+
+        const CATEGORY_TITLES = {
+            left: 'Soğuk Kahveler & Soğuk İçecekler',
+            center: 'Klasik Kahveler',
+            rightWaffle: 'İmza Waffle Seçkimiz',
+            rightDessert: 'Tatlılar & Mono',
+            rightHot: 'Sıcak İçecekler & Ekstralar'
         };
 
         function deepClone(obj) {
@@ -550,15 +484,12 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return deepClone(DEFAULT_MENU_DATA);
                 const parsed = JSON.parse(raw);
-                // Ensure all category keys exist
                 const merged = deepClone(DEFAULT_MENU_DATA);
-                Object.keys(merged).forEach(key => {
-                    if (Array.isArray(parsed[key])) {
-                        merged[key] = parsed[key];
-                    }
+                Object.keys(merged).forEach(k => {
+                    if (Array.isArray(parsed[k])) merged[k] = parsed[k];
                 });
                 return merged;
-            } catch (err) {
+            } catch (e) {
                 return deepClone(DEFAULT_MENU_DATA);
             }
         }
@@ -566,15 +497,11 @@
         function saveMenuData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
-            } catch (err) {
+            } catch (e) {
                 showAdminToast('Tarayıcı hafızasına kaydedilemedi.');
             }
         }
 
-        let menuData = loadMenuData();
-        let activeAdminCategory = 'hotCoffees';
-
-        // Escape HTML helper for safe rendering
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -583,67 +510,137 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // =========================================================
-        // 2) RENDER TV SLIDES
-        // =========================================================
-        function renderMenuList(containerId, items, sizeClass = 'text-xl lg:text-[25px]', priceClass = 'text-xl lg:text-[26px]') {
-            const container = document.getElementById(containerId);
-            if (!container) return;
+        let menuData = loadMenuData();
+        let activeTabId = 'center';
 
-            container.innerHTML = items.map(item => `
-                <div class="w-full">
-                    <div class="flex items-baseline w-full">
-                        <div class="flex items-center space-x-2 min-w-0">
-                            <span class="font-serif ${sizeClass} font-semibold text-warmCream leading-tight tracking-wide truncate">
-                                ${escapeHtml(item.name)}
-                            </span>
-                            ${item.isNew ? `
-                                <span class="badge-new px-2 py-0.5 rounded-full bg-ravelloGold text-emeraldDeep text-[9px] font-bold uppercase tracking-widest shrink-0">
-                                    YENİ
+        // =========================================================
+        // 2) RENDER 3-COLUMN TV BOARD
+        // =========================================================
+        function renderItemRow(item, opts = {}) {
+            const { compact = false, isCenter = false } = opts;
+            const isSig = Boolean(item.signature);
+            const nameSize = compact ? 'text-xs xl:text-[14px]' : (isCenter ? 'text-sm xl:text-[17px]' : 'text-sm xl:text-[16px]');
+            const priceSize = compact ? 'text-xs xl:text-[14px]' : (isCenter ? 'text-sm xl:text-[18px]' : 'text-sm xl:text-[17px]');
+            const badgeText = item.badge || 'İMZA';
+
+            if (isSig) {
+                return `
+                    <div class="signature-card w-full rounded-xl ${compact ? 'px-2.5 py-1' : 'px-3 py-1.5'}">
+                        <div class="flex justify-between items-baseline gap-2 w-full">
+                            <div class="flex items-center space-x-2 min-w-0">
+                                <span class="font-semibold ${nameSize} text-ravelloGoldLight leading-snug truncate">
+                                    ${escapeHtml(item.name)}
                                 </span>
-                            ` : ''}
+                                <span class="px-1.5 py-0.5 rounded-full bg-ravelloGold text-emeraldDeep text-[8px] xl:text-[9px] font-bold uppercase tracking-wider shrink-0 whitespace-nowrap">
+                                    ${escapeHtml(badgeText)}
+                                </span>
+                            </div>
+                            <span class="dot-leader hidden sm:inline-block"></span>
+                            <span class="font-bold ${priceSize} text-ravelloGoldLight whitespace-nowrap shrink-0">
+                                ${escapeHtml(item.price)}
+                            </span>
                         </div>
-                        <span class="dot-leader"></span>
-                        <span class="font-serif ${priceClass} font-bold text-ravelloGoldLight shrink-0">
+                        ${item.desc ? `<p class="text-[10px] xl:text-[11px] text-warmCream/75 truncate leading-tight">${escapeHtml(item.desc)}</p>` : ''}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="w-full ${compact ? 'px-1' : 'px-1.5'}">
+                    <div class="flex justify-between items-baseline gap-2 w-full">
+                        <span class="font-medium ${nameSize} text-warmCream leading-snug truncate">
+                            ${escapeHtml(item.name)}
+                        </span>
+                        <span class="dot-leader hidden sm:inline-block"></span>
+                        <span class="font-semibold ${priceSize} text-ravelloGoldLight whitespace-nowrap shrink-0">
                             ${escapeHtml(item.price)}
                         </span>
                     </div>
-                    ${item.desc ? `<p class="text-[11px] text-warmBeige/65 truncate -mt-0.5">${escapeHtml(item.desc)}</p>` : ''}
+                    ${item.desc ? `<p class="text-[10px] xl:text-[11px] text-warmMuted/75 truncate leading-tight">${escapeHtml(item.desc)}</p>` : ''}
                 </div>
-            `).join('');
+            `;
         }
 
-        function renderWaffles() {
-            const container = document.getElementById('waffle-list');
-            if (!container) return;
-            container.innerHTML = menuData.waffles.map(w => `
-                <div class="rounded-2xl bg-emeraldDeep/70 border border-ravelloGold/35 px-4 lg:px-5 py-3 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <h3 class="font-serif text-xl lg:text-2xl font-semibold text-warmCream leading-tight truncate">${escapeHtml(w.name)}</h3>
-                        ${w.desc ? `<p class="text-[11px] text-warmBeige/75 mt-0.5 truncate">${escapeHtml(w.desc)}</p>` : ''}
+        function renderAllColumns() {
+            // Left Column
+            document.getElementById('col-left-list').innerHTML =
+                menuData.left.map(item => renderItemRow(item, { compact: false, isCenter: false })).join('');
+
+            // Center Column
+            document.getElementById('col-center-list').innerHTML =
+                menuData.center.map(item => renderItemRow(item, { compact: false, isCenter: true })).join('');
+
+            // Right Column (3 tight, balanced subsections + QR card below)
+            const rightContainer = document.getElementById('col-right-list');
+            rightContainer.innerHTML = `
+                <div class="shrink-0">
+                    <div class="flex items-center space-x-2 pb-1 mb-1 border-b border-ravelloGold/35">
+                        <i class="fa-solid fa-star text-ravelloGoldLight text-xs"></i>
+                        <h3 class="font-display text-xs xl:text-[13px] font-semibold text-ravelloGoldLight tracking-[0.12em] uppercase">
+                            İmza Waffle Seçkimiz
+                        </h3>
                     </div>
-                    <span class="font-serif text-2xl lg:text-3xl font-bold text-ravelloGoldLight shrink-0">${escapeHtml(w.price)}</span>
+                    <div class="flex flex-col space-y-1">
+                        ${menuData.rightWaffle.map(item => renderItemRow(item, { compact: true })).join('')}
+                    </div>
                 </div>
-            `).join('');
+                <div class="shrink-0">
+                    <div class="flex items-center justify-between pb-1 mb-1 border-b border-ravelloGold/40">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-cake-candles text-ravelloGoldLight text-xs"></i>
+                            <h3 class="font-display text-xs xl:text-[13px] font-bold text-ravelloGoldLight tracking-[0.12em] uppercase">
+                                Tatlılar & Mono
+                            </h3>
+                        </div>
+                        <span class="px-1.5 py-0.5 rounded-full bg-ravelloGold/20 border border-ravelloGold/45 text-ravelloGoldLight text-[8px] font-semibold uppercase tracking-wider">
+                            Günlük Taze
+                        </span>
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        ${menuData.rightDessert.map(item => renderItemRow(item, { compact: true })).join('')}
+                    </div>
+                </div>
+                <div class="shrink-0">
+                    <div class="flex items-center space-x-2 pb-1 mb-1 border-b border-ravelloGold/30">
+                        <i class="fa-solid fa-mug-saucer text-ravelloGold text-xs"></i>
+                        <h3 class="font-display text-xs xl:text-[13px] font-semibold text-ravelloGold tracking-[0.12em] uppercase">
+                            Sıcak İçecekler & Ekstralar
+                        </h3>
+                    </div>
+                    <div class="flex flex-col space-y-0.5 xl:space-y-1">
+                        ${menuData.rightHot.map(item => renderItemRow(item, { compact: true })).join('')}
+                    </div>
+                </div>
+            `;
         }
 
-        function renderAllSlides() {
-            renderMenuList('hot-coffee-list', menuData.hotCoffees, 'text-xl lg:text-[25px]', 'text-xl lg:text-[27px]');
-            renderMenuList('turkish-coffee-list', menuData.turkishCoffees, 'text-2xl lg:text-[27px]', 'text-2xl lg:text-3xl');
-            renderMenuList('cold-coffee-list', menuData.coldCoffees, 'text-xl lg:text-[24px]', 'text-xl lg:text-[26px]');
-            renderMenuList('hot-drinks-list', menuData.hotDrinks, 'text-lg lg:text-[22px]', 'text-lg lg:text-[24px]');
-            renderMenuList('soft-drinks-list', menuData.softDrinks, 'text-lg lg:text-[22px]', 'text-lg lg:text-[24px]');
-            renderWaffles();
-            renderMenuList('dessert-list', menuData.desserts, 'text-lg lg:text-[22px]', 'text-lg lg:text-[24px]');
-        }
-
-        renderAllSlides();
+        renderAllColumns();
 
         // =========================================================
-        // 3) ADMIN MODAL ('Menüyü Düzenle')
+        // 3) AUTO-HIDING FLOATING BAR (3 SECONDS INACTIVITY)
         // =========================================================
+        const floatingControls = document.getElementById('floating-controls');
         const adminModal = document.getElementById('admin-modal');
-        const adminTabsEl = document.getElementById('admin-category-tabs');
+        let hideControlsTimer = null;
+
+        function showFloatingControls() {
+            floatingControls.classList.remove('is-hidden');
+            clearTimeout(hideControlsTimer);
+            if (!adminModal.classList.contains('hidden')) return;
+            hideControlsTimer = setTimeout(() => {
+                floatingControls.classList.add('is-hidden');
+            }, 3000);
+        }
+
+        ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, showFloatingControls, { passive: true });
+        });
+        showFloatingControls();
+
+        // =========================================================
+        // 4) ADMIN MODAL ("Menüyü Düzenle")
+        // =========================================================
+        const adminTabsEl = document.getElementById('admin-column-tabs');
         const adminItemsEl = document.getElementById('admin-items-list');
         const adminToast = document.getElementById('admin-toast');
         let toastTimer = null;
@@ -652,14 +649,12 @@
             adminToast.textContent = message;
             adminToast.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                adminToast.classList.add('hidden');
-            }, 2200);
+            toastTimer = setTimeout(() => adminToast.classList.add('hidden'), 2200);
         }
 
         function openAdminModal() {
-            isPaused = true;
-            pauseIcon.className = 'fa-solid fa-play text-xs';
+            clearTimeout(hideControlsTimer);
+            floatingControls.classList.remove('is-hidden');
             adminModal.classList.remove('hidden');
             adminModal.classList.add('flex');
             renderAdminTabs();
@@ -669,67 +664,86 @@
         function closeAdminModal() {
             adminModal.classList.add('hidden');
             adminModal.classList.remove('flex');
+            showFloatingControls();
         }
 
         function renderAdminTabs() {
-            adminTabsEl.innerHTML = Object.keys(CATEGORY_LABELS).map(key => {
-                const isActive = key === activeAdminCategory;
+            adminTabsEl.innerHTML = COLUMN_TABS.map(tab => {
+                const isActive = tab.id === activeTabId;
                 return `
-                    <button type="button" onclick="selectAdminCategory('${key}')"
+                    <button type="button" onclick="selectAdminTab('${tab.id}')"
                         class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${isActive
                             ? 'bg-ravelloGold text-emeraldDeep'
-                            : 'bg-emeraldRich text-warmBeige/80 border border-ravelloGold/25 hover:border-ravelloGold'}">
-                        ${CATEGORY_LABELS[key]} (${menuData[key].length})
+                            : 'bg-emeraldRich text-warmMuted border border-ravelloGold/30 hover:border-ravelloGold'}">
+                        ${tab.label}
                     </button>
                 `;
             }).join('');
         }
 
-        function selectAdminCategory(catKey) {
-            activeAdminCategory = catKey;
+        function selectAdminTab(tabId) {
+            activeTabId = tabId;
             renderAdminTabs();
             renderAdminItems();
         }
 
         function renderAdminItems() {
-            const list = menuData[activeAdminCategory] || [];
-            if (list.length === 0) {
-                adminItemsEl.innerHTML = `
-                    <div class="p-6 rounded-2xl bg-emeraldRich/40 border border-dashed border-ravelloGold/30 text-center text-xs text-warmBeige/70">
-                        Bu kategoride henüz ürün yok. Yukarıdaki formdan yeni ürün ekleyebilirsiniz.
+            const tab = COLUMN_TABS.find(t => t.id === activeTabId);
+            if (!tab) return;
+
+            adminItemsEl.innerHTML = tab.keys.map(catKey => {
+                const list = menuData[catKey] || [];
+                const rowsHtml = list.length === 0
+                    ? `<div class="p-4 rounded-xl bg-emeraldRich/40 border border-dashed border-ravelloGold/30 text-center text-xs text-warmMuted">Bu bölümde ürün yok.</div>`
+                    : list.map(item => `
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-emeraldRich/65 border ${item.signature ? 'border-ravelloGold/75' : 'border-ravelloGold/25'}">
+                            <div class="sm:col-span-3">
+                                <input type="text" value="${escapeHtml(item.name)}"
+                                    onchange="updateItemField('${catKey}', '${item.id}', 'name', this.value)"
+                                    placeholder="Ürün Adı"
+                                    class="w-full px-3 py-1.5 rounded-lg bg-emeraldDeep border border-ravelloGold/25 text-warmCream text-xs font-medium focus:border-ravelloGold focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <input type="text" value="${escapeHtml(item.price)}"
+                                    onchange="updateItemField('${catKey}', '${item.id}', 'price', this.value)"
+                                    placeholder="Fiyat"
+                                    class="w-full px-3 py-1.5 rounded-lg bg-emeraldDeep border border-ravelloGold/25 text-ravelloGoldLight text-xs font-bold focus:border-ravelloGold focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <input type="text" value="${escapeHtml(item.desc || '')}"
+                                    onchange="updateItemField('${catKey}', '${item.id}', 'desc', this.value)"
+                                    placeholder="Açıklama (opsiyonel)"
+                                    class="w-full px-3 py-1.5 rounded-lg bg-emeraldDeep border border-ravelloGold/25 text-warmMuted text-xs focus:border-ravelloGold focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <input type="text" value="${escapeHtml(item.badge || '')}"
+                                    onchange="updateItemField('${catKey}', '${item.id}', 'badge', this.value)"
+                                    placeholder="Etiket (Örn: İMZA)"
+                                    class="w-full px-2.5 py-1.5 rounded-lg bg-emeraldDeep border border-ravelloGold/25 text-ravelloGoldLight text-[11px] focus:border-ravelloGold focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-2 flex items-center justify-end gap-1.5">
+                                <button type="button" onclick="toggleSignature('${catKey}', '${item.id}')" title="Altın Vurguyu Aç/Kapat"
+                                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-colors flex items-center gap-1 ${item.signature
+                                        ? 'bg-ravelloGold text-emeraldDeep'
+                                        : 'bg-emeraldDeep border border-ravelloGold/35 text-ravelloGoldLight hover:bg-ravelloGold/20'}">
+                                    <i class="fa-solid fa-star text-[9px]"></i>
+                                    <span>Vurgu</span>
+                                </button>
+                                <button type="button" onclick="deleteItem('${catKey}', '${item.id}')" title="Sil" aria-label="Ürünü Sil"
+                                    class="w-8 h-8 rounded-lg bg-red-950/75 border border-red-400/35 text-red-200 hover:bg-red-900 transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                return `
+                    <div class="space-y-2">
+                        ${tab.keys.length > 1 ? `<h4 class="text-xs font-display font-semibold text-ravelloGoldLight tracking-wider uppercase pt-1">${CATEGORY_TITLES[catKey]}</h4>` : ''}
+                        ${rowsHtml}
                     </div>
                 `;
-                return;
-            }
-
-            adminItemsEl.innerHTML = list.map(item => `
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-2xl bg-emeraldRich/65 border border-ravelloGold/25">
-                    <div class="sm:col-span-4">
-                        <input type="text" value="${escapeHtml(item.name)}"
-                            onchange="updateItemField('${activeAdminCategory}', '${item.id}', 'name', this.value)"
-                            placeholder="Ürün Adı"
-                            class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/25 text-warmCream text-xs font-medium focus:border-ravelloGold focus:outline-none">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <input type="text" value="${escapeHtml(item.price)}"
-                            onchange="updateItemField('${activeAdminCategory}', '${item.id}', 'price', this.value)"
-                            placeholder="Fiyat"
-                            class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/25 text-ravelloGoldLight text-xs font-bold focus:border-ravelloGold focus:outline-none">
-                    </div>
-                    <div class="sm:col-span-5">
-                        <input type="text" value="${escapeHtml(item.desc || '')}"
-                            onchange="updateItemField('${activeAdminCategory}', '${item.id}', 'desc', this.value)"
-                            placeholder="Açıklama (opsiyonel)"
-                            class="w-full px-3 py-2 rounded-xl bg-emeraldDeep border border-ravelloGold/25 text-warmBeige/85 text-xs focus:border-ravelloGold focus:outline-none">
-                    </div>
-                    <div class="sm:col-span-1 flex justify-end">
-                        <button type="button" onclick="deleteItem('${activeAdminCategory}', '${item.id}')" title="Sil" aria-label="Ürünü Sil"
-                            class="w-9 h-9 rounded-xl bg-red-950/70 border border-red-400/35 text-red-200 hover:bg-red-900 transition-colors flex items-center justify-center">
-                            <i class="fa-solid fa-trash text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+            }).join('');
         }
 
         function updateItemField(catKey, itemId, field, value) {
@@ -739,16 +753,28 @@
             if (!item) return;
             item[field] = value.trim();
             saveMenuData();
-            renderAllSlides();
-            showAdminToast('Değişiklik kaydedildi ve TV ekranı güncellendi.');
+            renderAllColumns();
+            showAdminToast('Değişiklik kaydedildi.');
+        }
+
+        function toggleSignature(catKey, itemId) {
+            const list = menuData[catKey];
+            if (!list) return;
+            const item = list.find(i => i.id === itemId);
+            if (!item) return;
+            item.signature = !item.signature;
+            if (item.signature && !item.badge) item.badge = 'ŞEFİN SEÇİMİ';
+            saveMenuData();
+            renderAllColumns();
+            renderAdminItems();
+            showAdminToast(item.signature ? 'Altın vurgu açıldı.' : 'Altın vurgu kapatıldı.');
         }
 
         function deleteItem(catKey, itemId) {
             if (!menuData[catKey]) return;
             menuData[catKey] = menuData[catKey].filter(i => i.id !== itemId);
             saveMenuData();
-            renderAllSlides();
-            renderAdminTabs();
+            renderAllColumns();
             renderAdminItems();
             showAdminToast('Ürün silindi.');
         }
@@ -756,125 +782,56 @@
         function resetMenuToDefault() {
             menuData = deepClone(DEFAULT_MENU_DATA);
             saveMenuData();
-            renderAllSlides();
-            renderAdminTabs();
+            renderAllColumns();
             renderAdminItems();
-            showAdminToast('Menü varsayılan ayarlara sıfırlandı.');
+            showAdminToast('Menü varsayılan ayarlara döndürüldü.');
         }
 
-        // Add New Product Form Submit
         document.getElementById('add-product-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const cat = document.getElementById('new-category').value;
             const name = document.getElementById('new-name').value.trim();
             let price = document.getElementById('new-price').value.trim();
             const desc = document.getElementById('new-desc').value.trim();
-
             if (!name || !price) return;
-            if (!price.includes('₺')) {
-                price = `${price} ₺`;
-            }
+            if (!price.includes('₺')) price = `${price} ₺`;
 
-            const newItem = {
+            menuData[cat].push({
                 id: `${cat}-${Date.now()}`,
                 name,
                 price,
                 desc,
-                isNew: true
-            };
+                signature: false,
+                badge: ''
+            });
 
-            menuData[cat].push(newItem);
             saveMenuData();
-            renderAllSlides();
+            renderAllColumns();
 
-            activeAdminCategory = cat;
+            activeTabId = cat === 'left' ? 'left' : (cat === 'center' ? 'center' : 'right');
             renderAdminTabs();
             renderAdminItems();
             e.target.reset();
-            showAdminToast(`"${name}" eklendi ve TV ekranına yansıtıldı.`);
+            showAdminToast(`"${name}" eklendi.`);
         });
 
-        // Close modal when clicking backdrop
         adminModal.addEventListener('click', (e) => {
             if (e.target === adminModal) closeAdminModal();
         });
 
         // =========================================================
-        // 4) AUTO-ROTATING SLIDE ENGINE (10s interval)
-        // =========================================================
-        const SLIDE_DURATION_MS = 10000;
-        const slides = Array.from(document.querySelectorAll('.tv-slide'));
-        const indicatorLabel = document.getElementById('slide-indicator-label');
-        const headerDots = document.getElementById('header-dots');
-        const progressBar = document.getElementById('progress-bar');
-        const pauseIcon = document.getElementById('pause-icon');
-
-        let currentSlide = 0;
-        let isPaused = false;
-        let elapsedMs = 0;
-
-        headerDots.innerHTML = slides.map((_, idx) => `
-            <button type="button" onclick="goToSlide(${idx})" aria-label="Slayt ${idx + 1}"
-                class="slide-dot h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-8 bg-ravelloGold' : 'w-2 bg-ravelloGold/35 hover:bg-ravelloGold/60'}">
-            </button>
-        `).join('');
-
-        const dots = Array.from(document.querySelectorAll('.slide-dot'));
-
-        function showSlide(index) {
-            currentSlide = (index + slides.length) % slides.length;
-            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-            dots.forEach((d, i) => {
-                d.className = `slide-dot h-1.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'w-8 bg-ravelloGold' : 'w-2 bg-ravelloGold/35 hover:bg-ravelloGold/60'}`;
-            });
-            indicatorLabel.textContent = slides[currentSlide].dataset.title || '';
-            elapsedMs = 0;
-            progressBar.style.width = '0%';
-        }
-
-        function goToSlide(index) { showSlide(index); }
-        function nextSlide() { showSlide(currentSlide + 1); }
-        function prevSlide() { showSlide(currentSlide - 1); }
-
-        function togglePause() {
-            isPaused = !isPaused;
-            pauseIcon.className = isPaused ? 'fa-solid fa-play text-xs' : 'fa-solid fa-pause text-xs';
-        }
-
-        setInterval(() => {
-            if (isPaused) return;
-            elapsedMs += 100;
-            const pct = Math.min(100, (elapsedMs / SLIDE_DURATION_MS) * 100);
-            progressBar.style.width = `${pct}%`;
-            if (elapsedMs >= SLIDE_DURATION_MS) {
-                nextSlide();
-            }
-        }, 100);
-
-        document.addEventListener('keydown', (e) => {
-            if (!adminModal.classList.contains('hidden')) {
-                if (e.key === 'Escape') closeAdminModal();
-                return;
-            }
-            if (e.key === 'ArrowRight') nextSlide();
-            if (e.key === 'ArrowLeft') prevSlide();
-            if (e.key === ' ') {
-                e.preventDefault();
-                togglePause();
-            }
-            if (e.key.toLowerCase() === 'f') toggleFullscreen();
-        });
-
-        // =========================================================
-        // 5) LIVE CLOCK & DATE
+        // 5) LIVE DAYLIGHT CLOCK & TURKISH DATE
         // =========================================================
         function updateClock() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
             document.getElementById('live-clock').textContent = `${hh}:${mm}`;
-            const dateStr = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-            document.getElementById('live-date').textContent = dateStr;
+            document.getElementById('live-date').textContent = now.toLocaleDateString('tr-TR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
         }
         updateClock();
         setInterval(updateClock, 10000);
@@ -896,8 +853,16 @@
         }
 
         document.addEventListener('fullscreenchange', () => {
-            const icon = document.getElementById('fullscreen-icon');
-            icon.className = document.fullscreenElement ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+            document.getElementById('fullscreen-icon').className =
+                document.fullscreenElement ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!adminModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeAdminModal();
+                return;
+            }
+            if (e.key.toLowerCase() === 'f') toggleFullscreen();
         });
     </script>
 </body>
