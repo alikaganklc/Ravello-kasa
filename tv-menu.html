@@ -142,14 +142,14 @@
   .item-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .menu-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px 8px;
+    padding: 4px 8px;
     border-bottom: 1px dashed rgba(212, 175, 55, 0.16);
     border-radius: 6px;
   }
@@ -171,7 +171,7 @@
   }
 
   .item-name {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--cream);
     display: flex;
@@ -191,13 +191,13 @@
   }
 
   .item-desc {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--cream-muted);
     margin-top: 1px;
   }
 
   .item-price {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--gold-light);
     white-space: nowrap;
@@ -442,16 +442,16 @@
 
     <!-- Orta Sütun -->
     <section class="menu-col">
-      <div class="col-title"><span>Klasik Kahveler</span></div>
+      <div class="col-title"><span>Sıcak Kahveler &amp; Çay</span></div>
       <div class="item-list" id="col-coffee"></div>
     </section>
 
     <!-- Sağ Sütun -->
     <section class="menu-col">
-      <div class="col-title"><span>İmza Waffle Seçkimiz</span></div>
+      <div class="col-title"><span>İmza Waffle'larımız</span></div>
       <div class="item-list" id="col-waffle"></div>
 
-      <div class="col-title section-gap"><span>Tatlılar &amp; Mono</span></div>
+      <div class="col-title section-gap"><span>Tatlılar &amp; Pastalar</span></div>
       <div class="item-list" id="col-dessert"></div>
 
       <div class="qr-box">
@@ -498,32 +498,37 @@
 </div>
 
 <script>
-  var STORAGE_KEY = 'ravello_tv_menu_3col_v5';
+  var STORAGE_KEY = 'ravello_tv_menu_3col_v6';
 
   var DEFAULT_DATA = {
     cold: [
-      { name: 'Iced Americano', desc: 'Çift shot espresso, buz, soğuk su', price: '140 ₺', highlight: false },
-      { name: 'Iced Latte', desc: 'Espresso ve soğuk süt', price: '155 ₺', highlight: false },
-      { name: 'Iced Mocha', desc: 'Espresso, bitter çikolata ve soğuk süt', price: '180 ₺', highlight: false },
-      { name: 'Iced White Mocha', desc: 'Espresso, beyaz çikolata ve soğuk süt', price: '180 ₺', highlight: false },
-      { name: 'Frozen Çilek', desc: 'Gerçek çilek püresi, buz', price: '165 ₺', highlight: false },
-      { name: 'Frozen Mango', desc: 'Egzotik mango püresi, buz', price: '165 ₺', highlight: false },
-      { name: 'Cool Lime', desc: 'Taze misket limonu ve nane', price: '155 ₺', highlight: false },
-      { name: 'Berry Hibiscus', desc: 'Orman meyveli ferahlatıcı çay', price: '155 ₺', highlight: false },
-      { name: 'Limonata', desc: 'Ev yapımı taze sıkma', price: '130 ₺', highlight: false },
-      { name: 'Milkshake Çeşitleri', desc: 'Çikolata / Çilek / Vanilya', price: '175 ₺', highlight: false }
+      { name: 'Iced Latte', desc: 'Soğuk süt ve buz üzerine taze espresso', price: '170 ₺', highlight: false },
+      { name: 'Iced White Mocha', desc: 'Beyaz çikolata sosu, soğuk süt ve espresso', price: '190 ₺', highlight: true, badge: 'Popüler' },
+      { name: 'Iced Americano', desc: 'Buz ve soğuk su ile yoğun espresso', price: '150 ₺', highlight: false },
+      { name: 'Iced Caramel Macchiato', desc: 'Buzlu süt, vanilya, espresso ve karamel', price: '190 ₺', highlight: false },
+      { name: 'Iced Caramel Latte', desc: 'Soğuk süt, espresso ve karamel aroması', price: '180 ₺', highlight: false },
+      { name: 'Iced Mocha', desc: 'Çikolata sosu, soğuk süt ve espresso', price: '190 ₺', highlight: false },
+      { name: 'Cool Lime', desc: 'Taze misket limonu ve nane ferahlığı', price: '160 ₺', highlight: false },
+      { name: 'Hibiscus', desc: 'Ekşi-tatlı kırmızı çiçek özlü soğuk içecek', price: '160 ₺', highlight: false },
+      { name: 'Çilek Frozen', desc: 'Buz ve yoğun çilek aroması', price: '180 ₺', highlight: false },
+      { name: 'Limonata / Çilekli', desc: 'Buz gibi ferahlatıcı klasik lezzet', price: '140 / 160 ₺', highlight: false },
+      { name: 'Portakal Suyu', desc: 'Taze sıkım soğuk servis', price: '140 ₺', highlight: false }
     ],
     coffee: [
-      { name: 'Espresso', desc: 'Tek shot yoğun kavrum', price: '100 ₺', highlight: false },
-      { name: 'Double Espresso', desc: 'Çift shot klasik lezzet', price: '125 ₺', highlight: false },
-      { name: 'Americano', desc: 'Sıcak su ve çift shot espresso', price: '135 ₺', highlight: false },
-      { name: 'Caffè Latte', desc: 'İpeksi süt kreması ile espresso', price: '150 ₺', highlight: false },
-      { name: 'Cappuccino', desc: 'Yoğun köpüklü klasik İtalyan', price: '150 ₺', highlight: false },
-      { name: 'Flat White', desc: 'Çift shot ve kadifemsi süt', price: '155 ₺', highlight: false },
-      { name: 'Mocha', desc: 'Bitter çikolata soslu sıcak espresso', price: '170 ₺', highlight: true, badge: 'Şefin Seçimi' },
-      { name: 'White Mocha', desc: 'Beyaz çikolata soslu sıcak espresso', price: '170 ₺', highlight: true, badge: 'Popüler' },
-      { name: 'Türk Kahvesi', desc: 'Geleneksel köz tadında', price: '90 ₺', highlight: false },
-      { name: 'Ekstra Shot / Şurup', desc: 'Bitkisel / Laktozsuz Süt +35 ₺', price: '+30 ₺', highlight: false }
+      { name: 'White Mocha', desc: 'Beyaz çikolata soslu kadifemsi espresso', price: '180 ₺', highlight: true, badge: 'Popüler' },
+      { name: 'Caramel Macchiato', desc: 'Süt, vanilya, espresso ve karamel sos', price: '180 ₺', highlight: false },
+      { name: 'Mocha', desc: 'Yoğun çikolata soslu sıcak espresso', price: '180 ₺', highlight: true, badge: 'Şefin Seçimi' },
+      { name: 'Caramel / Vanilla / Toffee Nut Latte', desc: 'Aromalı yumuşak içimli latte çeşitleri', price: '170 ₺', highlight: false },
+      { name: 'Caffè Latte', desc: 'Kadifemsi süt ve espresso dengesi', price: '160 ₺', highlight: false },
+      { name: 'Americano', desc: 'Sıcak su ile double espresso', price: '150 ₺', highlight: false },
+      { name: 'Cappuccino / Flat White', desc: 'Yoğun köpüklü veya mikro sütlü klasik', price: '160 ₺', highlight: false },
+      { name: 'Filtre Kahve', desc: 'Taze demlenmiş dengeli klasik', price: '140 ₺', highlight: false },
+      { name: 'Cortado', desc: 'Eşit oran espresso ve sıcak süt', price: '150 ₺', highlight: false },
+      { name: 'Türk Kahvesi', desc: 'Klasik 100 ₺ • Damla Sakızlı/Dibek/Menengiç 110 ₺', price: '100 ₺', highlight: false },
+      { name: 'Double Türk Kahvesi', desc: 'Büyük fincanda bol köpüklü double porsiyon', price: '140 ₺', highlight: false },
+      { name: 'Sıcak Çikolata / Salep', desc: 'Beyaz 170 ₺ • Karamelli / Toffee Nut 180 ₺', price: '160 ₺', highlight: false },
+      { name: 'Espresso (Single / Double)', desc: 'Taze kavrulmuş yoğun gövdeli klasik', price: '110 / 130 ₺', highlight: false },
+      { name: 'Çay / Double Çay', desc: 'Taze demleme klasik çay', price: '40 / 50 ₺', highlight: false }
     ],
     waffle: [
       { name: 'Kova Waffle', desc: 'Taze waffle küpleri, çikolata ve meyve', price: '220 ₺', highlight: true, badge: 'En Çok Tercih Edilen' },
@@ -531,10 +536,15 @@
       { name: 'Klasik Waffle', desc: 'Çıtır waffle hamuru, mevsim meyveleri', price: '220 ₺', highlight: false }
     ],
     dessert: [
-      { name: 'Limonlu Cheesecake', desc: 'Günlük taze servis', price: '230 ₺', highlight: false },
-      { name: 'Frambuaz Cheesecake', desc: 'Günlük taze servis', price: '230 ₺', highlight: false },
-      { name: 'San Sebastian Cheesecake', desc: 'Akışkan kremalı özel tarif', price: '250 ₺', highlight: false },
-      { name: 'Tiramisu', desc: 'Espresso aromalı mascarpone', price: '230 ₺', highlight: false }
+      { name: 'San Sebastian Cheesecake', desc: 'İçi akışkan, üstü karamelize Bask tarif', price: '300 ₺', highlight: true, badge: 'İmza' },
+      { name: 'Lotus Cheesecake', desc: 'Karamelize Lotus kreması ve bisküvi tabanı', price: '280 ₺', highlight: false },
+      { name: 'Fıstıklı Pasta', desc: 'Yoğun Antep fıstığı kremalı özel pasta', price: '310 ₺', highlight: false },
+      { name: 'Rafaello Karadut Mono', desc: 'Hindistan cevizi kreması ve karadut sosu', price: '310 ₺', highlight: false },
+      { name: 'Bella Vista Mono', desc: 'Özel krema katmanlı mono pasta', price: '300 ₺', highlight: false },
+      { name: 'Frambuaz / Limonlu Cheesecake', desc: 'Meyve soslu kremsi cheesecake', price: '270 ₺', highlight: false },
+      { name: 'Sufle / Tiramisu / Brownie', desc: 'Klasik sıcak ve soğuk tatlı seçkisi', price: '260 / 270 ₺', highlight: false },
+      { name: 'Magnolia / Spoonful', desc: 'Sütlü krema ve çikolatalı kaşık tatlısı', price: '240 / 250 ₺', highlight: false },
+      { name: 'Sütlaç', desc: 'Geleneksel fırınlanmış sütlü tatlı', price: '200 ₺', highlight: false }
     ]
   };
 
@@ -648,9 +658,9 @@
   var editBody = document.getElementById('editBody');
   var catLabels = {
     cold: 'Soğuk Kahveler & İçecekler',
-    coffee: 'Klasik Kahveler',
-    waffle: 'İmza Waffle Seçkimiz',
-    dessert: 'Tatlılar & Mono'
+    coffee: 'Sıcak Kahveler & Çay',
+    waffle: "İmza Waffle'larımız",
+    dessert: 'Tatlılar & Pastalar'
   };
 
   function openEditor() {
