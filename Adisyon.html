@@ -306,7 +306,6 @@
                 placeholder="05XX XXX XX XX"
                 class="w-full rounded-xl bg-white border border-emeraldBrand/25 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-extrabold text-emeraldDeep"
               />
-              <!-- Mobilde tek dokunuşla çalışan canlı müşteri öneri kutusu -->
               <div id="customer-match-suggestions" class="hidden mt-1.5 space-y-1"></div>
             </div>
 
@@ -363,11 +362,11 @@
               </button>
             </div>
             <div id="menu-category-tabs" class="flex flex-wrap gap-1.5"></div>
-            <div id="menu-items-grid" class="grid grid-cols-2 gap-2 max-h-[360px] overflow-y-auto pr-1"></div>
+            <div id="menu-items-grid" class="grid grid-cols-2 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
           </div>
 
-          <!-- AKTİF SEPET, SADAKAT & HESAP KAPATMA -->
-          <div class="md:col-span-6 p-4 bg-creamWarm text-emeraldDeep flex flex-col justify-between gap-3.5">
+          <!-- AKTİF SEPET, İSKONTO, SADAKAT & HESAP KAPATMA -->
+          <div class="md:col-span-6 p-4 bg-creamWarm text-emeraldDeep flex flex-col justify-between gap-3">
 
             <div class="space-y-2.5 flex-1 flex flex-col">
               <div class="flex items-center justify-between border-b border-emeraldBrand/15 pb-2">
@@ -377,7 +376,7 @@
                 </span>
               </div>
 
-              <div id="order-items-list" class="space-y-2 max-h-[220px] overflow-y-auto pr-1 flex-1">
+              <div id="order-items-list" class="space-y-2 max-h-[200px] overflow-y-auto pr-1 flex-1">
                 <p class="text-xs text-emeraldBrand/60 italic py-6 text-center">
                   Sol taraftan ürün dokunarak adisyona ekleyin.
                 </p>
@@ -390,6 +389,48 @@
                 placeholder="Mutfak / Barista Notu (Örn: Bol sütlü çikolata, şekersiz...)"
                 class="w-full rounded-xl bg-white border border-emeraldBrand/20 focus:border-goldAccent focus:outline-none px-3 py-2 text-xs font-semibold text-emeraldDeep placeholder:text-emeraldDeep/40"
               />
+            </div>
+
+            <!-- İSKONTO / İNDİRİM BÖLÜMÜ -->
+            <div class="rounded-2xl bg-creamSoft border border-emeraldBrand/20 p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emeraldBrand">
+                  🏷️ İskonto / İndirim
+                </span>
+                <button type="button" onclick="clearActiveDiscount()" class="text-[10px] font-extrabold text-red-700 underline cursor-pointer">
+                  Sıfırla
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="applyQuickDiscount('percent', 5, '')" class="px-2 py-1 rounded-lg bg-white hover:bg-emeraldBrand hover:text-goldLight border border-emeraldBrand/20 text-[10px] font-extrabold transition cursor-pointer">%5</button>
+                <button type="button" onclick="applyQuickDiscount('percent', 10, '')" class="px-2 py-1 rounded-lg bg-white hover:bg-emeraldBrand hover:text-goldLight border border-emeraldBrand/20 text-[10px] font-extrabold transition cursor-pointer">%10</button>
+                <button type="button" onclick="applyQuickDiscount('percent', 15, '')" class="px-2 py-1 rounded-lg bg-white hover:bg-emeraldBrand hover:text-goldLight border border-emeraldBrand/20 text-[10px] font-extrabold transition cursor-pointer">%15</button>
+                <button type="button" onclick="applyQuickDiscount('percent', 20, '')" class="px-2 py-1 rounded-lg bg-white hover:bg-emeraldBrand hover:text-goldLight border border-emeraldBrand/20 text-[10px] font-extrabold transition cursor-pointer">%20</button>
+                <button type="button" onclick="applyQuickDiscount('percent', 100, 'İkram')" class="px-2 py-1 rounded-lg bg-goldAccent/30 hover:bg-goldAccent text-emeraldDeep border border-goldDark/30 text-[10px] font-extrabold transition cursor-pointer">İkram (%100)</button>
+              </div>
+
+              <div class="grid grid-cols-12 gap-1.5">
+                <select id="discount-type-select" onchange="updateDiscountFromInputs()" class="col-span-3 rounded-lg bg-white border border-emeraldBrand/25 px-1.5 py-1.5 text-[11px] font-extrabold text-emeraldDeep focus:outline-none">
+                  <option value="percent">% Yüzde</option>
+                  <option value="amount">₺ Tutar</option>
+                </select>
+                <input
+                  id="discount-value-input"
+                  type="number"
+                  min="0"
+                  oninput="updateDiscountFromInputs()"
+                  placeholder="Değer"
+                  class="col-span-3 rounded-lg bg-white border border-emeraldBrand/25 px-2 py-1.5 text-[11px] font-extrabold text-emeraldDeep focus:outline-none"
+                />
+                <input
+                  id="discount-note-input"
+                  type="text"
+                  oninput="updateDiscountFromInputs()"
+                  placeholder="Not (Müdavim, Personel...)"
+                  class="col-span-6 rounded-lg bg-white border border-emeraldBrand/25 px-2 py-1.5 text-[11px] font-semibold text-emeraldDeep focus:outline-none"
+                />
+              </div>
             </div>
 
             <!-- GOOGLE E-TABLOLAR SADAKAT DAMGASI KUTUSU -->
@@ -422,9 +463,20 @@
             </div>
 
             <!-- TOPLAM TUTAR & ÖDEME KAPATMA -->
-            <div class="space-y-2.5 border-t border-emeraldBrand/15 pt-2.5">
+            <div class="space-y-2 border-t border-emeraldBrand/15 pt-2.5">
+              <div id="order-discount-summary" class="hidden space-y-0.5 text-xs border-b border-emeraldBrand/10 pb-1.5">
+                <div class="flex justify-between text-emeraldBrand/80 font-bold">
+                  <span>Ara Toplam</span>
+                  <span id="order-subtotal">0 ₺</span>
+                </div>
+                <div class="flex justify-between text-red-700 font-extrabold">
+                  <span id="order-discount-label">İskonto</span>
+                  <span id="order-discount-amount">-0 ₺</span>
+                </div>
+              </div>
+
               <div class="flex items-baseline justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand/80">Toplam Tutar</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand/80">Ödenecek Net</span>
                 <span id="order-grand-total" class="font-serifLux text-3xl font-extrabold text-emeraldDeep">0 ₺</span>
               </div>
 
@@ -482,9 +534,15 @@
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldBrand">+ Yeni Ürün Ekle</h3>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
           <select id="new-item-category" class="sm:col-span-4 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-bold text-emeraldDeep bg-creamWarm">
-            <option value="Waffle & Tatlılar">Waffle & Tatlılar</option>
-            <option value="Kahveler">Kahveler</option>
-            <option value="Meşrubatlar">Meşrubatlar</option>
+            <option value="Aromalı Sıcak Kahveler">Aromalı Sıcak Kahveler</option>
+            <option value="Klasik Kahveler">Klasik Kahveler</option>
+            <option value="Türk Kahvesi & Çay">Türk Kahvesi & Çay</option>
+            <option value="Soğuk Kahveler">Soğuk Kahveler</option>
+            <option value="Soğuk İçecekler">Soğuk İçecekler</option>
+            <option value="Sıcak İçecekler">Sıcak İçecekler</option>
+            <option value="Tatlılar & Pastalar">Tatlılar & Pastalar</option>
+            <option value="İmza Waffle'larımız">İmza Waffle'larımız</option>
+            <option value="Meşrubat & Su">Meşrubat & Su</option>
           </select>
           <input id="new-item-name" type="text" placeholder="Ürün Adı (Örn: Lotus Waffle)" class="sm:col-span-5 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-bold text-emeraldDeep" />
           <input id="new-item-price" type="number" min="1" placeholder="Fiyat (₺)" class="sm:col-span-3 rounded-xl border border-emeraldBrand/25 px-3 py-2.5 text-xs font-extrabold text-emeraldDeep" />
@@ -537,21 +595,27 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="rounded-2xl bg-creamWarm text-emeraldDeep p-4">
-          <span class="text-[10px] font-extrabold uppercase text-goldDark">Toplam Ciro</span>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="rounded-2xl bg-creamWarm text-emeraldDeep p-3.5">
+          <span class="text-[10px] font-extrabold uppercase text-goldDark">Net Tahsilat</span>
           <p id="zrep-total" class="font-serifLux text-2xl font-extrabold mt-1">0 ₺</p>
           <p id="zrep-count" class="text-[11px] font-bold text-emeraldBrand/80 mt-0.5">0 adisyon</p>
         </div>
-        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
-          <span class="text-[10px] font-extrabold uppercase text-goldLight">💵 Nakit</span>
-          <p id="zrep-cash" class="font-serifLux text-2xl font-extrabold text-creamWarm mt-1">0 ₺</p>
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-3.5">
+          <span class="text-[10px] font-extrabold uppercase text-goldLight">Brüt Satış</span>
+          <p id="zrep-gross" class="font-serifLux text-2xl font-extrabold text-creamWarm mt-1">0 ₺</p>
         </div>
-        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
-          <span class="text-[10px] font-extrabold uppercase text-goldLight">💳 Kredi Kartı</span>
-          <p id="zrep-card" class="font-serifLux text-2xl font-extrabold text-creamWarm mt-1">0 ₺</p>
+        <div class="rounded-2xl bg-red-900/50 border border-red-400/40 p-3.5">
+          <span class="text-[10px] font-extrabold uppercase text-red-200">🏷️ Toplam İskonto</span>
+          <p id="zrep-discount" class="font-serifLux text-2xl font-extrabold text-red-200 mt-1">0 ₺</p>
         </div>
-        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-4">
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-3.5">
+          <span class="text-[10px] font-extrabold uppercase text-goldLight">💵 Nakit / 💳 Kart</span>
+          <p id="zrep-cash-card" class="text-xs font-extrabold text-creamWarm mt-2 leading-relaxed">
+            Nakit: 0 ₺<br />Kart: 0 ₺
+          </p>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard border border-goldAccent/30 p-3.5">
           <span class="text-[10px] font-extrabold uppercase text-goldLight">🪑 Masa / 🛵 Paket</span>
           <p id="zrep-channel-split" class="text-xs font-extrabold text-creamWarm mt-2 leading-relaxed">
             Masa: 0 ₺<br />Paket: 0 ₺
@@ -591,7 +655,7 @@
 
     const KEYS = {
       UNLOCKED: "ravello_pos_unlocked_v2",
-      MENU: "ravello_pos_menu_v2",
+      MENU: "ravello_pos_menu_v3",
       TABLES: "ravello_pos_tables_v2",
       PAKETS: "ravello_pos_pakets_v2",
       PAKET_SEQ: "ravello_pos_paket_seq_v2",
@@ -601,19 +665,91 @@
     };
 
     const DEFAULT_MENU_ITEMS = [
-      { id: "w1", category: "Waffle & Tatlılar", name: "Kova Waffle", price: 220 },
-      { id: "w2", category: "Waffle & Tatlılar", name: "Pankek Waffle", price: 200 },
-      { id: "w3", category: "Waffle & Tatlılar", name: "Klasik Waffle", price: 190 },
-      { id: "w4", category: "Waffle & Tatlılar", name: "Brownie", price: 150 },
-      { id: "k1", category: "Kahveler", name: "Espresso", price: 70 },
-      { id: "k2", category: "Kahveler", name: "Americano", price: 85 },
-      { id: "k3", category: "Kahveler", name: "Latte", price: 95 },
-      { id: "k4", category: "Kahveler", name: "Cappuccino", price: 95 },
-      { id: "k5", category: "Kahveler", name: "Türk Kahvesi", price: 65 },
-      { id: "m1", category: "Meşrubatlar", name: "Su", price: 35 },
-      { id: "m2", category: "Meşrubatlar", name: "Meşrubat (Kola, Fanta, Sprite, Ice Tea)", price: 80 },
-      { id: "m3", category: "Meşrubatlar", name: "Sade Soda", price: 40 },
-      { id: "m4", category: "Meşrubatlar", name: "Meyveli Soda", price: 50 }
+      // Aromalı Sıcak Kahveler
+      { id: "a1", category: "Aromalı Sıcak Kahveler", name: "White Mocha", price: 180 },
+      { id: "a2", category: "Aromalı Sıcak Kahveler", name: "Caramel Macchiato", price: 180 },
+      { id: "a3", category: "Aromalı Sıcak Kahveler", name: "Caramel Latte", price: 170 },
+      { id: "a4", category: "Aromalı Sıcak Kahveler", name: "Mocha", price: 180 },
+      { id: "a5", category: "Aromalı Sıcak Kahveler", name: "Vanilla Latte", price: 170 },
+      { id: "a6", category: "Aromalı Sıcak Kahveler", name: "Toffee Nut Latte", price: 170 },
+      { id: "a7", category: "Aromalı Sıcak Kahveler", name: "Zebra Mocha", price: 180 },
+      { id: "a8", category: "Aromalı Sıcak Kahveler", name: "Caramel Mocha", price: 190 },
+      { id: "a9", category: "Aromalı Sıcak Kahveler", name: "White Caramel Mocha", price: 190 },
+      { id: "a10", category: "Aromalı Sıcak Kahveler", name: "Toffee Nut Mocha", price: 190 },
+
+      // Sıcak Espresso & Klasik Kahveler
+      { id: "k1", category: "Klasik Kahveler", name: "Caffè Latte", price: 160 },
+      { id: "k2", category: "Klasik Kahveler", name: "Americano", price: 150 },
+      { id: "k3", category: "Klasik Kahveler", name: "Cappuccino", price: 160 },
+      { id: "k4", category: "Klasik Kahveler", name: "Filtre Kahve", price: 140 },
+      { id: "k5", category: "Klasik Kahveler", name: "Flat White", price: 160 },
+      { id: "k6", category: "Klasik Kahveler", name: "Cortado", price: 150 },
+      { id: "k7", category: "Klasik Kahveler", name: "Espresso (Single)", price: 110 },
+      { id: "k8", category: "Klasik Kahveler", name: "Espresso (Double)", price: 130 },
+
+      // Geleneksel Türk Kahveleri & Çay
+      { id: "t1", category: "Türk Kahvesi & Çay", name: "Klasik Türk Kahvesi", price: 100 },
+      { id: "t2", category: "Türk Kahvesi & Çay", name: "Damla Sakızlı Türk Kahvesi", price: 110 },
+      { id: "t3", category: "Türk Kahvesi & Çay", name: "Dibek Kahvesi", price: 110 },
+      { id: "t4", category: "Türk Kahvesi & Çay", name: "Menengiç Kahvesi", price: 110 },
+      { id: "t5", category: "Türk Kahvesi & Çay", name: "Double Türk Kahvesi", price: 140 },
+      { id: "t6", category: "Türk Kahvesi & Çay", name: "Çay", price: 40 },
+      { id: "t7", category: "Türk Kahvesi & Çay", name: "Double Çay", price: 50 },
+
+      // Soğuk Kahveler
+      { id: "s1", category: "Soğuk Kahveler", name: "Iced Latte", price: 170 },
+      { id: "s2", category: "Soğuk Kahveler", name: "Iced White Mocha", price: 190 },
+      { id: "s3", category: "Soğuk Kahveler", name: "Iced Americano", price: 150 },
+      { id: "s4", category: "Soğuk Kahveler", name: "Iced Caramel Macchiato", price: 190 },
+      { id: "s5", category: "Soğuk Kahveler", name: "Iced Caramel Latte", price: 180 },
+      { id: "s6", category: "Soğuk Kahveler", name: "Iced Vanilla Latte", price: 180 },
+      { id: "s7", category: "Soğuk Kahveler", name: "Iced Mocha", price: 190 },
+      { id: "s8", category: "Soğuk Kahveler", name: "Iced Toffee Nut Latte", price: 180 },
+      { id: "s9", category: "Soğuk Kahveler", name: "Iced Zebra Mocha", price: 190 },
+      { id: "s10", category: "Soğuk Kahveler", name: "Iced Filtre Kahve", price: 150 },
+
+      // Soğuk İçecekler & Ferahlatıcılar
+      { id: "f1", category: "Soğuk İçecekler", name: "Cool Lime", price: 160 },
+      { id: "f2", category: "Soğuk İçecekler", name: "Hibiscus", price: 160 },
+      { id: "f3", category: "Soğuk İçecekler", name: "Çilekli Limonata", price: 160 },
+      { id: "f4", category: "Soğuk İçecekler", name: "Çilek Frozen", price: 180 },
+      { id: "f5", category: "Soğuk İçecekler", name: "Limonata", price: 140 },
+      { id: "f6", category: "Soğuk İçecekler", name: "Portakal Suyu", price: 140 },
+
+      // Sıcak İçecekler (Toz Bazlı)
+      { id: "h1", category: "Sıcak İçecekler", name: "Sıcak Çikolata", price: 160 },
+      { id: "h2", category: "Sıcak İçecekler", name: "Salep", price: 160 },
+      { id: "h3", category: "Sıcak İçecekler", name: "Beyaz Sıcak Çikolata", price: 170 },
+      { id: "h4", category: "Sıcak İçecekler", name: "Karamelli Sıcak Çikolata", price: 180 },
+      { id: "h5", category: "Sıcak İçecekler", name: "Toffee Nut Salep / Sıcak Çikolata", price: 180 },
+
+      // Tatlılar & Pastalar
+      { id: "d1", category: "Tatlılar & Pastalar", name: "San Sebastian Cheesecake", price: 300 },
+      { id: "d2", category: "Tatlılar & Pastalar", name: "Lotus Cheesecake", price: 280 },
+      { id: "d3", category: "Tatlılar & Pastalar", name: "Magnolia Çeşitleri", price: 240 },
+      { id: "d4", category: "Tatlılar & Pastalar", name: "Tiramisu", price: 260 },
+      { id: "d5", category: "Tatlılar & Pastalar", name: "Sufle", price: 260 },
+      { id: "d6", category: "Tatlılar & Pastalar", name: "Brownie", price: 270 },
+      { id: "d7", category: "Tatlılar & Pastalar", name: "Spoonful", price: 250 },
+      { id: "d8", category: "Tatlılar & Pastalar", name: "Frambuaz Cheesecake", price: 270 },
+      { id: "d9", category: "Tatlılar & Pastalar", name: "Limonlu Cheesecake", price: 270 },
+      { id: "d10", category: "Tatlılar & Pastalar", name: "Fıstıklı Pasta", price: 310 },
+      { id: "d11", category: "Tatlılar & Pastalar", name: "Latte Mono", price: 280 },
+      { id: "d12", category: "Tatlılar & Pastalar", name: "Rafaello Karadut Mono", price: 310 },
+      { id: "d13", category: "Tatlılar & Pastalar", name: "Bella Vista Mono", price: 300 },
+      { id: "d14", category: "Tatlılar & Pastalar", name: "Meyve Kubbe", price: 290 },
+      { id: "d15", category: "Tatlılar & Pastalar", name: "Sütlaç", price: 200 },
+
+      // İmza Waffle'larımız
+      { id: "w1", category: "İmza Waffle'larımız", name: "Kova Waffle", price: 220 },
+      { id: "w2", category: "İmza Waffle'larımız", name: "Pankek Waffle", price: 220 },
+      { id: "w3", category: "İmza Waffle'larımız", name: "Klasik Waffle", price: 220 },
+
+      // Meşrubat & Su
+      { id: "m1", category: "Meşrubat & Su", name: "Meşrubat", price: 90 },
+      { id: "m2", category: "Meşrubat & Su", name: "Meyveli Soda", price: 60 },
+      { id: "m3", category: "Meşrubat & Su", name: "Sade Soda", price: 50 },
+      { id: "m4", category: "Meşrubat & Su", name: "Su", price: 40 }
     ];
 
     let menuItems = [];
@@ -624,7 +760,7 @@
     let customerDirectory = {};
 
     let activeSelection = { kind: "table", id: "1" };
-    let activeCategory = "Waffle & Tatlılar";
+    let activeCategory = "Aromalı Sıcak Kahveler";
 
     // 1. PIN KİLİDİ
     let lockPinBuffer = "";
@@ -802,13 +938,44 @@
       try { return localStorage.getItem(KEYS.SCRIPT_URL) || DEFAULT_SCRIPT_URL; } catch (e) { return DEFAULT_SCRIPT_URL; }
     }
 
-    // 3. YARDIMCILAR
+    // 3. YARDIMCILAR & İSKONTO HESAPLAMA
     function getItemsTotal(items) {
       return Array.isArray(items) ? items.reduce((s, it) => s + (Number(it.price) * Number(it.qty)), 0) : 0;
     }
 
     function getItemsCount(items) {
       return Array.isArray(items) ? items.reduce((s, it) => s + Number(it.qty), 0) : 0;
+    }
+
+    function getOrderTotals(ord) {
+      const subtotal = getItemsTotal(ord ? ord.items : []);
+      if (!ord || subtotal <= 0) {
+        return { subtotal: 0, discountAmount: 0, netTotal: 0, discountLabel: "" };
+      }
+      const dType = ord.discountType || "percent";
+      const dVal = Number(ord.discountValue) || 0;
+      let discountAmount = 0;
+      let discountLabel = "";
+
+      if (dVal > 0) {
+        if (dType === "percent") {
+          const pct = Math.min(100, dVal);
+          discountAmount = Math.round((subtotal * pct) / 100);
+          discountLabel = `%${pct} İskonto`;
+        } else {
+          discountAmount = Math.min(subtotal, dVal);
+          discountLabel = `${discountAmount.toLocaleString("tr-TR")} ₺ İndirim`;
+        }
+        if (ord.discountNote && ord.discountNote.trim()) {
+          discountLabel += ` (${ord.discountNote.trim()})`;
+        }
+      }
+      return {
+        subtotal: subtotal,
+        discountAmount: discountAmount,
+        netTotal: Math.max(0, subtotal - discountAmount),
+        discountLabel: discountLabel
+      };
     }
 
     function formatElapsed(openedAt) {
@@ -820,11 +987,51 @@
     function getActiveOrderObj() {
       if (activeSelection.kind === "table") {
         if (!tableOrders[activeSelection.id]) {
-          tableOrders[activeSelection.id] = { openedAt: null, items: [], note: "" };
+          tableOrders[activeSelection.id] = { openedAt: null, items: [], note: "", discountType: "percent", discountValue: 0, discountNote: "" };
         }
         return tableOrders[activeSelection.id];
       }
       return paketOrders.find((p) => p.id === activeSelection.id) || null;
+    }
+
+    function applyQuickDiscount(type, value, note) {
+      const ord = getActiveOrderObj();
+      if (!ord) return;
+      ord.discountType = type;
+      ord.discountValue = value;
+      ord.discountNote = note || ord.discountNote || "";
+      if (activeSelection.kind === "table") saveTablesState();
+      else savePaketsState();
+      renderOrderItemsList();
+      renderLeftTables();
+      renderLeftPaketList();
+    }
+
+    function updateDiscountFromInputs() {
+      const ord = getActiveOrderObj();
+      if (!ord) return;
+      ord.discountType = document.getElementById("discount-type-select").value;
+      ord.discountValue = Math.max(0, Number(document.getElementById("discount-value-input").value) || 0);
+      ord.discountNote = document.getElementById("discount-note-input").value;
+      if (activeSelection.kind === "table") saveTablesState();
+      else savePaketsState();
+      renderOrderItemsList();
+      renderLeftTables();
+      renderLeftPaketList();
+    }
+
+    function clearActiveDiscount() {
+      const ord = getActiveOrderObj();
+      if (!ord) return;
+      ord.discountType = "percent";
+      ord.discountValue = 0;
+      ord.discountNote = "";
+      if (activeSelection.kind === "table") saveTablesState();
+      else savePaketsState();
+      renderOrderItemsList();
+      renderLeftTables();
+      renderLeftPaketList();
+      showToast("İskonto sıfırlandı.");
     }
 
     // 4. RENDER
@@ -842,7 +1049,7 @@
         const num = String(idx + 1);
         const ord = tableOrders[num];
         const isOccupied = ord && ord.items && ord.items.length > 0;
-        const total = isOccupied ? getItemsTotal(ord.items) : 0;
+        const { netTotal } = isOccupied ? getOrderTotals(ord) : { netTotal: 0 };
         const isSelected = activeSelection.kind === "table" && activeSelection.id === num;
 
         if (isOccupied) occupiedCount++;
@@ -861,7 +1068,7 @@
             </div>
             <div class="mt-2">
               ${isOccupied
-                ? `<p class="text-sm sm:text-base font-extrabold text-creamWarm">${total.toLocaleString("tr-TR")} ₺</p>
+                ? `<p class="text-sm sm:text-base font-extrabold text-creamWarm">${netTotal.toLocaleString("tr-TR")} ₺</p>
                    <p class="text-[10px] text-goldLight/85 font-semibold">${getItemsCount(ord.items)} ürün</p>`
                 : `<p class="text-[10px] text-goldLight/60 font-semibold">+ Sipariş Aç</p>`}
             </div>
@@ -890,7 +1097,7 @@
       }
 
       container.innerHTML = paketOrders.map((pkt) => {
-        const total = getItemsTotal(pkt.items);
+        const { netTotal } = getOrderTotals(pkt);
         const isSelected = activeSelection.kind === "paket" && activeSelection.id === pkt.id;
         const displayTitle = pkt.customerName.trim() ? `Paket #${pkt.seq} — ${pkt.customerName.trim()}` : `Paket #${pkt.seq} (İsim Girilmedi)`;
 
@@ -907,7 +1114,7 @@
             <p class="text-[11px] text-creamWarm/80 truncate">📍 ${pkt.address.trim() || "Adres / Gel-Al bilgisi bekleniyor..."}</p>
             <div class="flex items-center justify-between pt-1 border-t border-goldAccent/20 text-xs">
               <span class="text-creamWarm/75 font-semibold">${pkt.phone || "Tel yok"} • ${getItemsCount(pkt.items)} ürün</span>
-              <span class="font-extrabold text-creamWarm">${total.toLocaleString("tr-TR")} ₺</span>
+              <span class="font-extrabold text-creamWarm">${netTotal.toLocaleString("tr-TR")} ₺</span>
             </div>
           </button>
         `;
@@ -931,6 +1138,9 @@
         address: "",
         deliveryNote: "",
         kitchenNote: "",
+        discountType: "percent",
+        discountValue: 0,
+        discountNote: "",
         items: []
       };
       paketOrders.unshift(newPkt);
@@ -1042,7 +1252,7 @@
       const pkt = getActiveOrderObj();
       if (!pkt) return "";
 
-      const total = getItemsTotal(pkt.items);
+      const { subtotal, discountAmount, netTotal, discountLabel } = getOrderTotals(pkt);
       const itemsText = pkt.items.length
         ? pkt.items.map((i) => `• ${i.qty}x ${i.name} (${(i.qty * i.price).toLocaleString("tr-TR")} ₺)`).join("\n")
         : "• (Henüz ürün eklenmedi)";
@@ -1057,7 +1267,9 @@
         `--------------------------`,
         itemsText,
         `--------------------------`,
-        `💰 *TAHSİL EDİLECEK TUTAR: ${total.toLocaleString("tr-TR")} ₺*`
+        discountAmount > 0 ? `Ara Toplam: ${subtotal.toLocaleString("tr-TR")} ₺` : null,
+        discountAmount > 0 ? `İskonto (${discountLabel}): -${discountAmount.toLocaleString("tr-TR")} ₺` : null,
+        `💰 *TAHSİL EDİLECEK TUTAR: ${netTotal.toLocaleString("tr-TR")} ₺*`
       ].filter(Boolean).join("\n");
     }
 
@@ -1151,10 +1363,24 @@
     function renderOrderItemsList() {
       const ord = getActiveOrderObj();
       const items = ord ? ord.items : [];
-      const total = getItemsTotal(items);
+      const { subtotal, discountAmount, netTotal, discountLabel } = getOrderTotals(ord);
+
+      document.getElementById("discount-type-select").value = (ord && ord.discountType) || "percent";
+      document.getElementById("discount-value-input").value = (ord && ord.discountValue) ? ord.discountValue : "";
+      document.getElementById("discount-note-input").value = (ord && ord.discountNote) || "";
+
+      const discBox = document.getElementById("order-discount-summary");
+      if (discountAmount > 0) {
+        discBox.classList.remove("hidden");
+        document.getElementById("order-subtotal").textContent = `${subtotal.toLocaleString("tr-TR")} ₺`;
+        document.getElementById("order-discount-label").textContent = discountLabel || "İskonto";
+        document.getElementById("order-discount-amount").textContent = `-${discountAmount.toLocaleString("tr-TR")} ₺`;
+      } else {
+        discBox.classList.add("hidden");
+      }
 
       document.getElementById("order-item-count").textContent = `${getItemsCount(items)} Ürün`;
-      document.getElementById("order-grand-total").textContent = `${total.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("order-grand-total").textContent = `${netTotal.toLocaleString("tr-TR")} ₺`;
 
       const container = document.getElementById("order-items-list");
       if (!items.length) {
@@ -1226,12 +1452,12 @@
     function toggleSplitPayment() {
       const box = document.getElementById("split-payment-box");
       const ord = getActiveOrderObj();
-      const total = ord ? getItemsTotal(ord.items) : 0;
-      if (total <= 0) { showToast("Ödeme almak için önce ürün eklemelisiniz."); return; }
+      const { netTotal } = getOrderTotals(ord);
+      if (netTotal <= 0) { showToast("Ödeme almak için önce ürün eklemelisiniz."); return; }
 
       if (box.classList.contains("hidden")) {
         box.classList.remove("hidden");
-        document.getElementById("split-cash-input").value = Math.floor(total / 2);
+        document.getElementById("split-cash-input").value = Math.floor(netTotal / 2);
         syncSplitCardAmount();
       } else {
         box.classList.add("hidden");
@@ -1240,25 +1466,29 @@
 
     function syncSplitCardAmount() {
       const ord = getActiveOrderObj();
-      const total = ord ? getItemsTotal(ord.items) : 0;
+      const { netTotal } = getOrderTotals(ord);
       let cash = Number(document.getElementById("split-cash-input").value) || 0;
       if (cash < 0) cash = 0;
-      if (cash > total) cash = total;
+      if (cash > netTotal) cash = netTotal;
       document.getElementById("split-cash-input").value = cash;
-      document.getElementById("split-card-input").value = total - cash;
+      document.getElementById("split-card-input").value = netTotal - cash;
     }
 
     function checkoutActiveOrder(method) {
       const ord = getActiveOrderObj();
-      const total = ord ? getItemsTotal(ord.items) : 0;
-      if (!ord || !ord.items.length || total <= 0) { showToast("Kapatılacak aktif sipariş bulunmuyor."); return; }
+      if (!ord || !ord.items.length) { showToast("Kapatılacak aktif sipariş bulunmuyor."); return; }
+      const { subtotal, discountAmount, netTotal, discountLabel } = getOrderTotals(ord);
 
       let cashAmount = 0, cardAmount = 0, methodLabel = "";
-      if (method === "cash") { cashAmount = total; methodLabel = "Nakit"; }
-      else if (method === "card") { cardAmount = total; methodLabel = "Kredi Kartı"; }
-      else {
+      if (netTotal === 0) {
+        methodLabel = "İkram (%100)";
+      } else if (method === "cash") {
+        cashAmount = netTotal; methodLabel = "Nakit";
+      } else if (method === "card") {
+        cardAmount = netTotal; methodLabel = "Kredi Kartı";
+      } else {
         cashAmount = Number(document.getElementById("split-cash-input").value) || 0;
-        cardAmount = total - cashAmount;
+        cardAmount = netTotal - cashAmount;
         methodLabel = `Parçalı (${cashAmount}₺ Nakit + ${cardAmount}₺ Kart)`;
       }
 
@@ -1274,7 +1504,10 @@
         channel: isPaket ? "paket" : "table",
         label: label,
         items: ord.items.map((i) => ({ ...i })),
-        total: total,
+        subtotal: subtotal,
+        discountAmount: discountAmount,
+        discountLabel: discountLabel,
+        total: netTotal,
         cashAmount: cashAmount,
         cardAmount: cardAmount,
         method: methodLabel,
@@ -1285,14 +1518,14 @@
       if (isPaket) {
         paketOrders = paketOrders.filter((p) => p.id !== activeSelection.id);
         savePaketsState();
-        showToast(`✅ ${label} hesabı kapatıldı (${total.toLocaleString("tr-TR")} ₺)`);
+        showToast(`✅ ${label} hesabı kapatıldı (${netTotal.toLocaleString("tr-TR")} ₺)`);
         document.getElementById("loyalty-phone-input").value = "";
         if (paketOrders.length) selectPaketOrder(paketOrders[0].id);
         else selectTable("1");
       } else {
         delete tableOrders[activeSelection.id];
         saveTablesState();
-        showToast(`✅ ${label} hesabı kapatıldı (${total.toLocaleString("tr-TR")} ₺)`);
+        showToast(`✅ ${label} hesabı kapatıldı (${netTotal.toLocaleString("tr-TR")} ₺)`);
         document.getElementById("loyalty-phone-input").value = "";
         renderAll();
       }
@@ -1377,150 +1610,4 @@
       const cat = document.getElementById("new-item-category").value;
       const name = document.getElementById("new-item-name").value.trim();
       const price = Number(document.getElementById("new-item-price").value);
-      if (!name || price <= 0) { showToast("Lütfen geçerli ürün adı ve fiyat giriniz."); return; }
-
-      menuItems.push({ id: "custom-" + Date.now(), category: cat, name: name, price: price });
-      saveMenuState();
-      document.getElementById("new-item-name").value = "";
-      document.getElementById("new-item-price").value = "";
-      renderManagerItemsList();
-      showToast(`✅ "${name}" (${price} ₺) menüye eklendi.`);
-    }
-
-    function updateMenuItemPrice(itemId) {
-      const val = Number(document.getElementById(`edit-price-${itemId}`).value);
-      if (val <= 0) return;
-      const item = menuItems.find((i) => i.id === itemId);
-      if (item) { item.price = val; saveMenuState(); showToast(`✅ "${item.name}" fiyatı ${val} ₺ güncellendi.`); }
-    }
-
-    function deleteMenuItem(itemId) {
-      menuItems = menuItems.filter((i) => i.id !== itemId);
-      saveMenuState();
-      renderManagerItemsList();
-      showToast("Ürün menüden silindi.");
-    }
-
-    function resetMenuToDefaults() {
-      menuItems = [...DEFAULT_MENU_ITEMS];
-      saveMenuState();
-      renderManagerItemsList();
-      showToast("Menü varsayılan fiyatlara sıfırlandı.");
-    }
-
-    function saveScriptUrlSetting() {
-      const url = document.getElementById("script-url-input").value.trim();
-      if (!url) return;
-      try { localStorage.setItem(KEYS.SCRIPT_URL, url); } catch (e) {}
-      showToast("✅ Sadakat bağlantı adresi kaydedildi.");
-    }
-
-    // Z-RAPORU
-    function openZReportModal() { renderZReportModal(); document.getElementById("zreport-modal").classList.remove("hidden"); }
-    function closeZReportModal() { document.getElementById("zreport-modal").classList.add("hidden"); }
-
-    function renderZReportModal() {
-      const totalRev = dailySales.reduce((s, r) => s + Number(r.total || 0), 0);
-      const cashRev = dailySales.reduce((s, r) => s + Number(r.cashAmount || 0), 0);
-      const cardRev = dailySales.reduce((s, r) => s + Number(r.cardAmount || 0), 0);
-      const tableRev = dailySales.filter((r) => r.channel !== "paket").reduce((s, r) => s + Number(r.total || 0), 0);
-      const paketRev = dailySales.filter((r) => r.channel === "paket").reduce((s, r) => s + Number(r.total || 0), 0);
-
-      document.getElementById("zrep-total").textContent = `${totalRev.toLocaleString("tr-TR")} ₺`;
-      document.getElementById("zrep-count").textContent = `${dailySales.length} kapatılan adisyon`;
-      document.getElementById("zrep-cash").textContent = `${cashRev.toLocaleString("tr-TR")} ₺`;
-      document.getElementById("zrep-card").textContent = `${cardRev.toLocaleString("tr-TR")} ₺`;
-      document.getElementById("zrep-channel-split").innerHTML = `Masa: ${tableRev.toLocaleString("tr-TR")} ₺<br />Paket: ${paketRev.toLocaleString("tr-TR")} ₺`;
-
-      const listEl = document.getElementById("zrep-receipts-list");
-      listEl.innerHTML = !dailySales.length
-        ? `<p class="text-xs text-creamWarm/60 italic py-4 text-center">Henüz kapatılmış adisyon bulunmuyor.</p>`
-        : dailySales.map((r) => `
-          <div class="rounded-2xl bg-emeraldCard/85 border border-goldAccent/25 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-goldAccent text-emeraldDeep font-extrabold">${r.label}</span>
-                <span class="text-creamWarm/75 font-semibold">${r.closedAt} • ${r.method}</span>
-              </div>
-              <p class="text-creamWarm/85 text-[11px]">${(r.items || []).map((i) => `${i.qty}× ${i.name}`).join(", ")}</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="font-serifLux text-base font-extrabold text-goldLight">${Number(r.total).toLocaleString("tr-TR")} ₺</span>
-              <button type="button" onclick="voidReceipt('${r.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-200 text-[11px] font-bold cursor-pointer">İptal</button>
-            </div>
-          </div>
-        `).join("");
-    }
-
-    function voidReceipt(id) {
-      dailySales = dailySales.filter((r) => r.id !== id);
-      saveSalesState();
-      renderZReportModal();
-      renderLeftTables();
-      showToast("Fiş rapordan iptal edildi.");
-    }
-
-    function buildZReportText() {
-      const today = new Date().toLocaleDateString("tr-TR");
-      const totalRev = dailySales.reduce((s, r) => s + Number(r.total || 0), 0);
-      const cashRev = dailySales.reduce((s, r) => s + Number(r.cashAmount || 0), 0);
-      const cardRev = dailySales.reduce((s, r) => s + Number(r.cardAmount || 0), 0);
-      const tableRev = dailySales.filter((r) => r.channel !== "paket").reduce((s, r) => s + Number(r.total || 0), 0);
-      const paketRev = dailySales.filter((r) => r.channel === "paket").reduce((s, r) => s + Number(r.total || 0), 0);
-
-      return [
-        `📊 *RAVELLO CAFE — GÜN SONU Z-RAPORU*`,
-        `📅 Tarih: ${today}`,
-        `🧾 Kapatılan Sipariş: ${dailySales.length} adet`,
-        `🪑 Masa Cirosu: ${tableRev.toLocaleString("tr-TR")} ₺`,
-        `🛵 Alo Gelsin / Paket Cirosu: ${paketRev.toLocaleString("tr-TR")} ₺`,
-        `💵 Nakit: ${cashRev.toLocaleString("tr-TR")} ₺`,
-        `💳 Kredi Kartı: ${cardRev.toLocaleString("tr-TR")} ₺`,
-        `💰 *GENEL TOPLAM CİRO: ${totalRev.toLocaleString("tr-TR")} ₺*`
-      ].join("\n");
-    }
-
-    function copyDailyZReportWhatsApp() {
-      const temp = document.createElement("textarea");
-      temp.value = buildZReportText();
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast("📋 Gün sonu Z-Raporu kopyalandı!");
-    }
-
-    function openResetDayConfirm() { const m = document.getElementById("reset-day-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
-    function closeResetDayConfirm() { const m = document.getElementById("reset-day-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-    function confirmResetDay() {
-      copyDailyZReportWhatsApp();
-      dailySales = [];
-      saveSalesState();
-      closeResetDayConfirm();
-      renderZReportModal();
-      renderLeftTables();
-      showToast("✅ Z-Raporu kopyalandı ve yeni gün sıfırlandı.");
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById("pos-toast");
-      el.textContent = msg;
-      el.classList.remove("opacity-0");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2800);
-    }
-
-    window.onload = function () {
-      loadAllState();
-      try { if (sessionStorage.getItem(KEYS.UNLOCKED) === "true") unlockAppUI(); } catch (e) {}
-      setInterval(() => {
-        if (!document.getElementById("pos-app").classList.contains("hidden")) {
-          renderLeftTables();
-          renderLeftPaketList();
-        }
-      }, 60000);
-    };
-  </script>
-</body>
-</html>
+      if (!name || price <= 0) { showToast("Lütfen geçerli
