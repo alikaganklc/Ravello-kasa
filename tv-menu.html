@@ -1,5 +1,22 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr"><style>
+  html, body {
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+  /* Satırların dikey boşluklarını daraltıp tüm ürünleri tek ekrana sığdırır */
+  main, section, .grid {
+    gap: 0.5rem !important;
+  }
+  li, [class*="py-2"], [class*="py-3"], [class*="p-3"], [class*="p-4"] {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  h2, h3 {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
