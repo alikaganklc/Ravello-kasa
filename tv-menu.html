@@ -42,8 +42,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.2vh 1.6vw 0.8vh;
-      gap: 1vh;
+      padding: 1.1vh 1.6vw 0.7vh;
+      gap: 0.9vh;
     }
 
     /* ÜST BAŞLIK */
@@ -52,7 +52,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
-      padding-bottom: 0.7vh;
+      padding-bottom: 0.6vh;
       flex-shrink: 0;
     }
 
@@ -64,14 +64,14 @@
 
     .brand-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 2.1vw, 38px);
+      font-size: clamp(22px, 2.05vw, 36px);
       font-weight: 800;
       letter-spacing: 0.12em;
       color: var(--gold-light);
     }
 
     .brand-sub {
-      font-size: clamp(10px, 0.85vw, 15px);
+      font-size: clamp(10px, 0.82vw, 14px);
       font-weight: 700;
       letter-spacing: 0.18em;
       color: var(--gold);
@@ -84,13 +84,13 @@
     }
 
     #live-clock {
-      font-size: clamp(18px, 1.7vw, 30px);
+      font-size: clamp(18px, 1.65vw, 28px);
       font-weight: 800;
       color: var(--gold-light);
     }
 
     #live-date {
-      font-size: clamp(9px, 0.72vw, 13px);
+      font-size: clamp(9px, 0.7vw, 12px);
       color: var(--muted);
       font-weight: 600;
     }
@@ -108,7 +108,7 @@
       background: var(--emerald-card);
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 14px;
-      padding: 1.1vh 1vw;
+      padding: 0.9vh 1vw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -119,23 +119,24 @@
     .col-section {
       display: flex;
       flex-direction: column;
-      gap: 0.35vh;
+      gap: 0.18vh;
+      min-height: 0;
     }
 
     .cat-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(13px, 1.12vw, 20px);
+      font-size: clamp(13px, 1.08vw, 19px);
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--gold-light);
       text-transform: uppercase;
       border-bottom: 1px solid rgba(212, 175, 55, 0.32);
-      padding-bottom: 0.35vh;
-      margin-bottom: 0.3vh;
+      padding-bottom: 0.3vh;
+      margin-bottom: 0.25vh;
     }
 
     .cat-title.spaced {
-      margin-top: 0.9vh;
+      margin-top: 0.85vh;
     }
 
     .item-row {
@@ -143,7 +144,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.6vw;
-      padding: 0.38vh 0;
+      padding: 0.28vh 0;
       border-bottom: 1px dashed rgba(245, 240, 230, 0.1);
     }
 
@@ -164,7 +165,7 @@
     }
 
     .item-name {
-      font-size: clamp(12px, 0.98vw, 18px);
+      font-size: clamp(11.5px, 0.94vw, 17px);
       font-weight: 700;
       color: var(--cream);
       white-space: nowrap;
@@ -173,7 +174,7 @@
     }
 
     .badge {
-      font-size: clamp(7px, 0.55vw, 10px);
+      font-size: clamp(7px, 0.52vw, 9.5px);
       font-weight: 800;
       text-transform: uppercase;
       padding: 1px 5px;
@@ -184,38 +185,38 @@
     }
 
     .item-desc {
-      font-size: clamp(9px, 0.68vw, 12.5px);
+      font-size: clamp(8.5px, 0.64vw, 11.5px);
       color: var(--muted);
-      line-height: 1.15;
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .item-price {
-      font-size: clamp(12px, 1vw, 18.5px);
+      font-size: clamp(11.5px, 0.96vw, 17.5px);
       font-weight: 800;
       color: var(--gold-light);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* QR KUTUSU */
+    /* QR KUTUSU (SOL SÜTUN ALTINDA) */
     .qr-box {
       margin-top: 0.6vh;
-      padding: 0.7vh 0.8vw;
+      padding: 0.8vh 0.9vw;
       border-radius: 10px;
-      background: rgba(6, 24, 18, 0.92);
+      background: rgba(6, 24, 18, 0.94);
       border: 1px solid rgba(212, 175, 55, 0.45);
       display: flex;
       align-items: center;
-      gap: 0.8vw;
+      gap: 0.9vw;
       flex-shrink: 0;
     }
 
     .qr-img {
-      width: clamp(46px, 4vw, 72px);
-      height: clamp(46px, 4vw, 72px);
+      width: clamp(50px, 4.4vw, 78px);
+      height: clamp(50px, 4.4vw, 78px);
       border-radius: 6px;
       background: #fff;
       padding: 3px;
@@ -223,16 +224,16 @@
     }
 
     .qr-text h4 {
-      font-size: clamp(11px, 0.9vw, 16px);
+      font-size: clamp(11.5px, 0.95vw, 17px);
       font-weight: 800;
       color: var(--gold-light);
       margin-bottom: 2px;
     }
 
     .qr-text p {
-      font-size: clamp(9px, 0.7vw, 13px);
+      font-size: clamp(9px, 0.72vw, 13px);
       color: var(--muted);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     /* ALT KAYAN YAZI */
@@ -243,14 +244,14 @@
       background: rgba(6, 24, 18, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 8px;
-      padding: 0.55vh 0;
+      padding: 0.5vh 0;
       flex-shrink: 0;
     }
 
     .ticker-track {
       display: inline-block;
       animation: ticker 26s linear infinite;
-      font-size: clamp(11px, 0.88vw, 16px);
+      font-size: clamp(11px, 0.85vw, 15px);
       font-weight: 700;
       color: var(--gold-light);
       letter-spacing: 0.04em;
@@ -278,19 +279,9 @@
 
     <!-- 3 SÜTUNLU MENÜ -->
     <main class="menu-grid">
-      <!-- SÜTUN 1: SOĞUK KAHVELER & İÇECEKLER -->
+      <!-- SÜTUN 1: SOĞUK KAHVELER & İÇECEKLER + QR -->
       <section class="menu-col">
         <div class="col-section" id="col-cold"></div>
-      </section>
-
-      <!-- SÜTUN 2: SICAK KAHVELER & ÇAY -->
-      <section class="menu-col">
-        <div class="col-section" id="col-hot"></div>
-      </section>
-
-      <!-- SÜTUN 3: İMZA WAFFLE'LARIMIZ + TATLILAR & PASTALAR + QR -->
-      <section class="menu-col">
-        <div class="col-section" id="col-right"></div>
         <div class="qr-box">
           <img
             class="qr-img"
@@ -302,6 +293,16 @@
             <p>7 Waffle'da 1 Waffle Hediye<br />Sadakat kartı &amp; menü: ravellocafetr.com</p>
           </div>
         </div>
+      </section>
+
+      <!-- SÜTUN 2: SICAK KAHVELER & ÇAY -->
+      <section class="menu-col">
+        <div class="col-section" id="col-hot"></div>
+      </section>
+
+      <!-- SÜTUN 3: İMZA WAFFLE'LARIMIZ + TATLILAR & PASTALAR -->
+      <section class="menu-col">
+        <div class="col-section" id="col-right"></div>
       </section>
     </main>
 
