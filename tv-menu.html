@@ -42,8 +42,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.1vh 1.6vw 0.7vh;
-      gap: 0.9vh;
+      padding: 1vh 1.6vw 0.6vh;
+      gap: 0.7vh;
     }
 
     /* ÜST BAŞLIK */
@@ -52,7 +52,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
-      padding-bottom: 0.6vh;
+      padding-bottom: 0.5vh;
       flex-shrink: 0;
     }
 
@@ -64,14 +64,14 @@
 
     .brand-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 2.05vw, 36px);
+      font-size: clamp(22px, 2vw, 35px);
       font-weight: 800;
       letter-spacing: 0.12em;
       color: var(--gold-light);
     }
 
     .brand-sub {
-      font-size: clamp(10px, 0.82vw, 14px);
+      font-size: clamp(10px, 0.8vw, 13.5px);
       font-weight: 700;
       letter-spacing: 0.18em;
       color: var(--gold);
@@ -84,13 +84,13 @@
     }
 
     #live-clock {
-      font-size: clamp(18px, 1.65vw, 28px);
+      font-size: clamp(18px, 1.6vw, 27px);
       font-weight: 800;
       color: var(--gold-light);
     }
 
     #live-date {
-      font-size: clamp(9px, 0.7vw, 12px);
+      font-size: clamp(9px, 0.68vw, 11.5px);
       color: var(--muted);
       font-weight: 600;
     }
@@ -108,7 +108,7 @@
       background: var(--emerald-card);
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 14px;
-      padding: 0.9vh 1vw;
+      padding: 0.8vh 1vw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -119,24 +119,24 @@
     .col-section {
       display: flex;
       flex-direction: column;
-      gap: 0.15vh;
+      gap: 0.12vh;
       min-height: 0;
     }
 
     .cat-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(13px, 1.08vw, 19px);
+      font-size: clamp(12.5px, 1.05vw, 18px);
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--gold-light);
       text-transform: uppercase;
       border-bottom: 1px solid rgba(212, 175, 55, 0.32);
-      padding-bottom: 0.28vh;
-      margin-bottom: 0.2vh;
+      padding-bottom: 0.22vh;
+      margin-bottom: 0.18vh;
     }
 
     .cat-title.spaced {
-      margin-top: 0.65vh;
+      margin-top: 0.55vh;
     }
 
     .item-row {
@@ -144,12 +144,27 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.6vw;
-      padding: 0.24vh 0;
+      padding: 0.2vh 0;
       border-bottom: 1px dashed rgba(245, 240, 230, 0.1);
     }
 
     .item-row:last-child {
       border-bottom: none;
+    }
+
+    /* Sağ sütunda 16 ürün olduğu için çok hafif sıkıştırma */
+    .col-right .item-row {
+      padding: 0.14vh 0;
+    }
+    .col-right .item-name {
+      font-size: clamp(11px, 0.88vw, 15.5px);
+    }
+    .col-right .item-desc {
+      font-size: clamp(8px, 0.58vw, 10px);
+      line-height: 1.02;
+    }
+    .col-right .item-price {
+      font-size: clamp(11px, 0.9vw, 16px);
     }
 
     .item-info {
@@ -165,7 +180,7 @@
     }
 
     .item-name {
-      font-size: clamp(11.5px, 0.93vw, 16.5px);
+      font-size: clamp(11.5px, 0.92vw, 16.5px);
       font-weight: 700;
       color: var(--cream);
       white-space: nowrap;
@@ -174,7 +189,7 @@
     }
 
     .badge {
-      font-size: clamp(7px, 0.52vw, 9.5px);
+      font-size: clamp(6.5px, 0.5vw, 9px);
       font-weight: 800;
       text-transform: uppercase;
       padding: 1px 5px;
@@ -187,14 +202,14 @@
     .item-desc {
       font-size: clamp(8.5px, 0.62vw, 11px);
       color: var(--muted);
-      line-height: 1.08;
+      line-height: 1.06;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .item-price {
-      font-size: clamp(11.5px, 0.95vw, 17px);
+      font-size: clamp(11.5px, 0.94vw, 17px);
       font-weight: 800;
       color: var(--gold-light);
       white-space: nowrap;
@@ -203,8 +218,8 @@
 
     /* QR KUTUSU (SOL SÜTUN ALTINDA) */
     .qr-box {
-      margin-top: 0.6vh;
-      padding: 0.8vh 0.9vw;
+      margin-top: 0.5vh;
+      padding: 0.75vh 0.9vw;
       border-radius: 10px;
       background: rgba(6, 24, 18, 0.94);
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -215,8 +230,8 @@
     }
 
     .qr-img {
-      width: clamp(50px, 4.4vw, 78px);
-      height: clamp(50px, 4.4vw, 78px);
+      width: clamp(48px, 4.2vw, 74px);
+      height: clamp(48px, 4.2vw, 74px);
       border-radius: 6px;
       background: #fff;
       padding: 3px;
@@ -224,14 +239,14 @@
     }
 
     .qr-text h4 {
-      font-size: clamp(11.5px, 0.95vw, 17px);
+      font-size: clamp(11px, 0.92vw, 16px);
       font-weight: 800;
       color: var(--gold-light);
       margin-bottom: 2px;
     }
 
     .qr-text p {
-      font-size: clamp(9px, 0.72vw, 13px);
+      font-size: clamp(8.5px, 0.7vw, 12.5px);
       color: var(--muted);
       line-height: 1.25;
     }
@@ -244,7 +259,7 @@
       background: rgba(6, 24, 18, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 8px;
-      padding: 0.5vh 0;
+      padding: 0.45vh 0;
       flex-shrink: 0;
     }
 
@@ -301,7 +316,7 @@
       </section>
 
       <!-- SÜTUN 3: İMZA WAFFLE'LARIMIZ + TATLILAR & PASTALAR -->
-      <section class="menu-col">
+      <section class="menu-col col-right">
         <div class="col-section" id="col-right"></div>
       </section>
     </main>
@@ -310,97 +325,4 @@
     <div class="ticker-wrap">
       <div class="ticker-track">
         Taze hazırlanan Kova, Pankek ve Klasik Waffle &nbsp;•&nbsp; 7 Kahvede 1 Kahve Hediye &nbsp;•&nbsp; 7 Waffle'da 1 Waffle Hediye &nbsp;•&nbsp; @ravellocafetr &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        Taze hazırlanan Kova, Pankek ve Klasik Waffle &nbsp;•&nbsp; 7 Kahvede 1 Kahve Hediye &nbsp;•&nbsp; 7 Waffle'da 1 Waffle Hediye &nbsp;•&nbsp; @ravellocafetr &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const COLD_ITEMS = [
-      { name: "Iced Latte", desc: "Soğuk süt ve buz üzerine taze espresso", price: "170 ₺" },
-      { name: "Iced White Mocha", desc: "Beyaz çikolata sosu, soğuk süt ve espresso", price: "190 ₺", badge: "Popüler" },
-      { name: "Iced Americano", desc: "Buz ve soğuk su ile yoğun espresso", price: "150 ₺" },
-      { name: "Iced Caramel Macchiato", desc: "Buzlu süt, vanilya, espresso ve karamel", price: "190 ₺" },
-      { name: "Iced Caramel Latte", desc: "Soğuk süt, espresso ve karamel aroması", price: "180 ₺" },
-      { name: "Iced Mocha", desc: "Çikolata sosu, soğuk süt ve espresso", price: "190 ₺" },
-      { name: "Cool Lime", desc: "Taze misket limonu ve nane ferahlığı", price: "160 ₺" },
-      { name: "Hibiscus", desc: "Ekşi-tatlı kırmızı çiçek özlü soğuk içecek", price: "160 ₺" },
-      { name: "Çilek Frozen", desc: "Buz ve yoğun çilek aroması", price: "180 ₺" },
-      { name: "Limonata / Çilekli", desc: "Buz gibi ferahlatıcı klasik lezzet", price: "140 / 160 ₺" },
-      { name: "Portakal Suyu", desc: "Taze sıkım soğuk servis", price: "140 ₺" }
-    ];
-
-    const HOT_ITEMS = [
-      { name: "White Mocha", desc: "Beyaz çikolata soslu kadifemsi espresso", price: "180 ₺", badge: "Popüler" },
-      { name: "Caramel Macchiato", desc: "Süt, vanilya, espresso ve karamel sos", price: "180 ₺" },
-      { name: "Mocha", desc: "Yoğun çikolata soslu sıcak espresso", price: "180 ₺", badge: "Şefin Seçimi" },
-      { name: "Caramel / Vanilla / Toffee Nut Latte", desc: "Aromalı yumuşak içimli latte çeşitleri", price: "170 ₺" },
-      { name: "Caffè Latte", desc: "Kadifemsi süt ve espresso dengesi", price: "160 ₺" },
-      { name: "Americano", desc: "Sıcak su ile double espresso", price: "150 ₺" },
-      { name: "Cappuccino / Flat White", desc: "Yoğun köpüklü veya mikro sütlü klasik", price: "160 ₺" },
-      { name: "Filtre Kahve", desc: "Taze demlenmiş dengeli klasik", price: "140 ₺" },
-      { name: "Cortado", desc: "Eşit oran espresso ve sıcak süt", price: "150 ₺" },
-      { name: "Türk Kahvesi", desc: "Klasik 100 ₺ · Damla Sakızlı/Dibek/Menengiç 110 ₺", price: "100 ₺" },
-      { name: "Double Türk Kahvesi", desc: "Büyük fincanda bol köpüklü double porsiyon", price: "140 ₺" },
-      { name: "Sıcak Çikolata / Salep", desc: "Beyaz 170 ₺ · Karamelli / Toffee Nut 180 ₺", price: "160 ₺" },
-      { name: "Espresso (Single / Double)", desc: "Taze kavrulmuş yoğun gövdeli klasik", price: "110 / 130 ₺" },
-      { name: "Çay / Double Çay", desc: "Taze demleme klasik çay", price: "40 / 50 ₺" }
-    ];
-
-    const WAFFLE_ITEMS = [
-      { name: "Kova Waffle", desc: "Taze waffle küpleri, çikolata ve meyve", price: "220 ₺", badge: "Çok Tercih" },
-      { name: "Pankek Waffle", desc: "Mini pankekler, sütlü & beyaz çikolata", price: "220 ₺" },
-      { name: "Klasik Waffle", desc: "Çıtır waffle hamuru, mevsim meyveleri", price: "220 ₺" }
-    ];
-
-    const DESSERT_ITEMS = [
-      { name: "San Sebastian Cheesecake", desc: "İçi akışkan, üstü karamelize Bask tarif", price: "300 ₺", badge: "İmza" },
-      { name: "Lotus Cheesecake", desc: "Karamelize Lotus kreması ve bisküvi tabanı", price: "280 ₺" },
-      { name: "Fıstıklı Pasta", desc: "Yoğun Antep fıstığı kremalı özel pasta", price: "310 ₺" },
-      { name: "Rafaello Karadut Mono", desc: "Hindistan cevizi kreması ve karadut sosu", price: "310 ₺" },
-      { name: "Bella Vista Mono", desc: "Özel krema katmanlı mono pasta", price: "300 ₺" },
-      { name: "Frambuaz Cheesecake", desc: "Frambuaz soslu kremsi cheesecake", price: "270 ₺" },
-      { name: "Limonlu Cheesecake", desc: "Ferah limon soslu kremsi cheesecake", price: "270 ₺" },
-      { name: "Sufle", desc: "İçi akışkan sıcak çikolatalı klasik", price: "260 ₺" },
-      { name: "Tiramisu", desc: "Kahve aromalı mascarpone kremalı tatlı", price: "260 ₺" },
-      { name: "Brownie", desc: "Yoğun çikolatalı nemli fırın kek", price: "270 ₺" },
-      { name: "Magnolia", desc: "Sütlü krema ve bisküvili kaşık tatlısı", price: "240 ₺" },
-      { name: "Spoonful", desc: "Çikolata ve krema katmanlı kaşık tatlısı", price: "250 ₺" },
-      { name: "Sütlaç", desc: "Geleneksel fırınlanmış sütlü tatlı", price: "200 ₺" }
-    ];
-
-    function renderItems(items) {
-      return items.map(it => `
-        <div class="item-row">
-          <div class="item-info">
-            <div class="item-name-line">
-              <span class="item-name">${it.name}</span>
-              ${it.badge ? `<span class="badge">${it.badge}</span>` : ""}
-            </div>
-            <div class="item-desc">${it.desc}</div>
-          </div>
-          <div class="item-price">${it.price}</div>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("col-cold").innerHTML =
-      `<h2 class="cat-title">Soğuk Kahveler &amp; İçecekler</h2>` + renderItems(COLD_ITEMS);
-
-    document.getElementById("col-hot").innerHTML =
-      `<h2 class="cat-title">Sıcak Kahveler &amp; Çay</h2>` + renderItems(HOT_ITEMS);
-
-    document.getElementById("col-right").innerHTML =
-      `<h2 class="cat-title">İmza Waffle'larımız</h2>` + renderItems(WAFFLE_ITEMS) +
-      `<h2 class="cat-title spaced">Tatlılar &amp; Pastalar</h2>` + renderItems(DESSERT_ITEMS);
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById("live-clock").textContent = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-      document.getElementById("live-date").textContent = now.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-  </script>
-</body>
-</html>
+        Taze
